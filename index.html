@@ -1,0 +1,195 @@
+// ... existing code ...
+            flapBack.add(fBackMesh);
+            parcelGroup.add(flapBack);
+
+            // 3. Dimensional 3D Packing Tape (Top Seam + Folded Side Tabs + Peeling Curl)
+            const tapeTexture = createPackingTapeTexture();
+            const tapeMat = new THREE.MeshPhysicalMaterial({
+                map: tapeTexture,
+                bumpMap: kraftBump,
+                bumpScale: 0.006,
+                roughness: 0.24,
+                metalness: 0.04,
+                clearcoat: 0.55,
+                clearcoatRoughness: 0.18,
+                transparent: true,
+                opacity: 0.96,
+                side: THREE.DoubleSide
+            });
+
+            tapeMesh = new THREE.Group();
+            tapeMesh.position.set(0, topY + 0.062, 0);
+            tapeMesh.userData = { action: 'tape' };
+
+            const tapeLen = boxW + 0.06;
+            const tapeW = 0.44;
+            const segs = 28;
+
+            // Segmented top strip so it can curl smoothly into a roll when peeled!
+            const topStripGeo = new THREE.PlaneGeometry(tapeLen, tapeW, segs, 1);
+            topStripGeo.rotateX(-Math.PI / 2);
+            const origPos = topStripGeo.attributes.position.array.slice();
+            topStripGeo.userData = { origPos, tapeLen };
+
+            const topStripMesh = new THREE.Mesh(topStripGeo, tapeMat);
+            topStripMesh.castShadow = true;
+            topStripMesh.receiveShadow = true;
+            topStripMesh.userData = { action: 'tape' };
+            tapeMesh.add(topStripMesh);
+            interactiveTargets.push(topStripMesh);
+
+            // Left & Right Folded-Down Side Tabs gripping the box walls
+            const tabDrop = 0.34;
+            const leftTab = new THREE.Mesh(new THREE.BoxGeometry(0.016, tabDrop, tapeW), tapeMat);
+            leftTab.position.set(-boxW / 2 - 0.042, -tabDrop / 2, 0);
+            leftTab.castShadow = true;
+            leftTab.userData = { action: 'tape' };
+            tapeMesh.add(leftTab);
+            interactiveTargets.push(leftTab);
+
+            const rightTab = new THREE.Mesh(new THREE.BoxGeometry(0.016, tabDrop, tapeW), tapeMat);
+            rightTab.position.set(boxW / 2 + 0.042, -tabDrop / 2, 0);
+            rightTab.castShadow = true;
+            rightTab.userData = { action: 'tape' };
+            tapeMesh.add(rightTab);
+            interactiveTargets.push(rightTab);
+
+            tapeMesh.userData.topStripMesh = topStripMesh;
+            tapeMesh.userData.leftTab = leftTab;
+            tapeMesh.userData.rightTab = rightTab;
+            tapeMesh.userData.tapeMat = tapeMat;
+
+            parcelGroup.add(tapeMesh);
+
+            // 4. Three High-Detail 3D Keepsake Objects Inside the Box
+// ... existing code ...
+```
+
+และอัปเดตฟังก์ชันสร้างลวดลายเทปกาว การรีเซ็ต และแอนิเมชันการลอกม้วนเทปใน `parcel_unboxing.html`:
+
+```html:Parcel Unboxing Greeting Card - กล่องพัสดุของขวัญและความทรงจำ:parcel_unboxing.html
+// ... existing code ...
+        function createPolaroidRainbowTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 64;
+            canvas.height = 128;
+            const ctx = canvas.getContext('2d');
+            const stripes = ['#EF4444', '#F97316', '#FACC15', '#22C55E', '#3B82F6'];
+            const w = canvas.width / stripes.length;
+            stripes.forEach((col, i) => {
+                ctx.fillStyle = col;
+                ctx.fillRect(i * w, 0, w + 1, canvas.height);
+            });
+            return new THREE.CanvasTexture(canvas);
+        }
+
+        function createPackingTapeTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 128;
+            const ctx = canvas.getContext('2d');
+
+            // Base warm champagne-amber translucent tape
+            const grad = ctx.createLinearGradient(0, 0, 0, 128);
+            grad.addColorStop(0, '#DFC496');
+            grad.addColorStop(0.18, '#EFE0C2');
+            grad.addColorStop(0.5, '#E4CCA0');
+            grad.addColorStop(0.82, '#EFE0C2');
+            grad.addColorStop(1, '#D7BA89');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 512, 128);
+
+            // Subtle adhesive fiber lines along tape length
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+            ctx.lineWidth = 1;
+            for (let y = 8; y < 128; y += 6) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(512, y);
+                ctx.stroke();
+            }
+
+            // Center seam shadow line & crisp glossy edge highlights
+            ctx.fillStyle = 'rgba(120, 82, 38, 0.16)';
+            ctx.fillRect(0, 61, 512, 6);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+            ctx.fillRect(0, 0, 512, 3);
+            ctx.fillRect(0, 125, 512, 3);
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.needsUpdate = true;
+            return tex;
+        }
+
+        function updateTapePeelMesh(progress) {
+            if (!tapeMesh || !tapeMesh.userData.topStripMesh) return;
+            const { topStripMesh, leftTab, rightTab, tapeMat } = tapeMesh.userData;
+            const geo = topStripMesh.geometry;
+            const posAttr = geo.attributes.position;
+            const { origPos, tapeLen } = geo.userData;
+
+            const halfL = tapeLen / 2;
+            const peelFrontX = -halfL + progress * (tapeLen + 0.55);
+
+            for (let i = 0; i < posAttr.count; i++) {
+                const ox = origPos[i * 3];
+                const oy = origPos[i * 3 + 1];
+                const oz = origPos[i * 3 + 2];
+
+                if (ox < peelFrontX) {
+                    const dist = peelFrontX - ox;
+                    const curlRadius = 0.20;
+                    const theta = dist / curlRadius;
+                    const cx = peelFrontX - Math.sin(theta) * curlRadius * 0.72;
+                    const cy = oy + (1 - Math.cos(theta)) * curlRadius + dist * 0.28;
+                    posAttr.setXYZ(i, cx, cy, oz);
+                } else {
+                    posAttr.setXYZ(i, ox, oy, oz);
+                }
+            }
+            posAttr.needsUpdate = true;
+            geo.computeVertexNormals();
+
+            // Left tab detaches and lifts first, right tab detaches near the end
+            const leftLift = Math.min(1, progress * 3.5);
+            leftTab.rotation.z = -leftLift * 1.15;
+            leftTab.position.y = -0.17 + leftLift * 0.26;
+            leftTab.position.x = -halfL - 0.01 + leftLift * 0.22;
+
+            const rightLift = Math.max(0, (progress - 0.65) / 0.35);
+            rightTab.rotation.z = rightLift * 0.9;
+            rightTab.position.y = -0.17 + rightLift * 0.2;
+
+            // Fade out smoothly once fully peeled across the box
+            const fade = progress > 0.72 ? 1 - (progress - 0.72) / 0.28 : 1;
+            tapeMat.opacity = Math.max(0, 0.96 * fade);
+        }
+
+        function registerInteractiveGroup(group, actionName) {
+// ... existing code ...
+```
+
+และเชื่อมต่อการรีเซ็ตกับลูปแอนิเมชันของเทปกาวใน `reset3DBox()` และ `animate3D()`:
+
+```html:Parcel Unboxing Greeting Card - กล่องพัสดุของขวัญและความทรงจำ:parcel_unboxing.html
+// ... existing code ...
+            if (tapeMesh) {
+                tapeMesh.visible = true;
+                tapeMesh.position.set(0, 1.022, 0);
+                tapeMesh.rotation.set(0, 0, 0);
+                updateTapePeelMesh(0);
+            }
+
+            document.getElementById('unboxActionBtn').classList.remove('hidden');
+// ... existing code ...
+            // Stage transitions
+            if (boxStage === 'opening' || boxStage === 'opened') {
+                // 1. Peel tape away with realistic curling roll
+                if (tapeProgress < 1) {
+                    tapeProgress = Math.min(1, tapeProgress + 0.036);
+                    updateTapePeelMesh(tapeProgress);
+                    if (tapeProgress >= 1) tapeMesh.visible = false;
+                }
+
+                // 2. Open all 4 flaps smoothly
+// ... existing code ...
