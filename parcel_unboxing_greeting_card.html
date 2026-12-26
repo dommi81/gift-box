@@ -1,0 +1,2810 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy New Year 2027 Parcel — กล่องพัสดุของขวัญและความทรงจำปีใหม่ 3D</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js r128 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Google Fonts: Prompt (Thai), Playfair Display & Caveat (Handwriting) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-alabaster: #F6F3EE;
+            --ink-charcoal: #1E1C1A;
+            --gold-champagne: #D4AF37;
+            --gold-soft: #EFE3C2;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--bg-alabaster);
+            color: var(--ink-charcoal);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', 'Prompt', serif;
+        }
+
+        .font-handwriting {
+            font-family: 'Caveat', 'Prompt', cursive;
+        }
+
+        /* Modern Frosted Glass Cards */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.80);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 20px 45px -15px rgba(30, 28, 26, 0.08), 0 4px 12px -2px rgba(30, 28, 26, 0.03);
+        }
+
+        .glass-dark {
+            background: rgba(24, 19, 26, 0.68);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 232, 198, 0.22);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+        }
+
+        /* Polaroid Developing Effect */
+        .polaroid-photo-frame {
+            transition: filter 3.0s cubic-bezier(0.22, 1, 0.36, 1), opacity 2.4s ease;
+        }
+
+        .polaroid-developing {
+            filter: brightness(0.16) contrast(0.48) blur(8px) sepia(0.65);
+            opacity: 0.72;
+        }
+
+        .polaroid-developed {
+            filter: brightness(1) contrast(1.03) blur(0px) sepia(0.04);
+            opacity: 1;
+        }
+
+        /* Camera Flash Overlay */
+        @keyframes cameraFlashAnim {
+            0% { opacity: 0.95; }
+            100% { opacity: 0; }
+        }
+
+        .animate-flash {
+            animation: cameraFlashAnim 0.65s ease-out forwards;
+        }
+
+        /* Modal Entrance */
+        @keyframes modalFadeUp {
+            0% { opacity: 0; transform: translateY(22px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .animate-modal-in {
+            animation: modalFadeUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Subtle Ambient Blobs for Creator Mode */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(85px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(30, 28, 26, 0.18); border-radius: 9999px; }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-amber-200 selection:text-stone-900">
+
+    <!-- Camera Flash Overlay -->
+    <div id="flashOverlay" class="fixed inset-0 bg-white pointer-events-none opacity-0 z-50"></div>
+
+    <!-- Floating Toast Notification (Replaces alert()) -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 transform -translate-y-28 opacity-0 transition-all duration-300 pointer-events-none w-[92%] max-w-md">
+        <div class="bg-[#1E1C1A] text-[#F6F3EE] px-5 py-3 rounded-2xl shadow-2xl border border-amber-300/30 flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-center">
+            <span id="toastText">แจ้งเตือน</span>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 1: MODERN BENTO CREATOR STUDIO (หน้าสร้างกล่องพัสดุปีใหม่)    -->
+    <!-- ================================================================== -->
+    <div id="creatorView" class="relative min-h-screen flex flex-col justify-between pb-10">
+        <!-- Soft Ambient Background Orbs -->
+        <div class="ambient-orb w-96 h-96 bg-amber-200/45 -top-20 -left-20"></div>
+        <div class="ambient-orb w-96 h-96 bg-rose-200/35 bottom-10 -right-20"></div>
+
+        <!-- Top Navbar -->
+        <header class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-[#1E1C1A] text-amber-300 flex items-center justify-center shadow-md font-editorial font-bold text-xs">
+                    2027
+                </div>
+                <div>
+                    <h1 class="font-editorial text-xl sm:text-2xl font-bold tracking-tight text-[#1E1C1A]">
+                        New Year 2027 Parcel
+                    </h1>
+                    <p class="text-[11px] text-stone-500 -mt-0.5">3D Interactive New Year Unboxing & Keepsake Studio</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- One-Click Download index.html Button for GitHub Pages -->
+                <button type="button" onclick="downloadHtmlFile()"
+                    class="px-3.5 py-2 rounded-xl bg-white/95 hover:bg-white border border-stone-200 text-[#1E1C1A] text-xs font-semibold shadow-xs transition flex items-center gap-1.5 active:scale-95"
+                    title="ดาวน์โหลดไฟล์ index.html ตัวเต็มสำหรับอัปโหลดขึ้น GitHub">
+                    <span>⬇️</span>
+                    <span>ดาวน์โหลดไฟล์ index.html</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Bento Grid Main Workspace -->
+        <main class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 mt-2">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+                <!-- LEFT COLUMN (7 Cols): Parcel Details, Bouquet & Greeting Letter -->
+                <div class="lg:col-span-7 space-y-5">
+
+                    <!-- Card 1: Occasion & Shipping Label -->
+                    <div class="glass-panel rounded-3xl p-5 sm:p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-amber-700 bg-amber-100/80 px-3 py-1 rounded-full">
+                                01 • ใบปะหน้ากล่องพัสดุปีใหม่ 2027
+                            </span>
+                            <span class="text-[11px] text-stone-400">New Year 2027 Edition</span>
+                        </div>
+
+                        <!-- Occasion Pills -->
+                        <div class="mb-4">
+                            <label class="block text-xs font-medium text-stone-600 mb-2">เลือกหมวดคำอวยพรปีใหม่ 2027</label>
+                            <div class="flex flex-wrap gap-2" id="occasionPills">
+                                <button type="button" onclick="selectOccasion('newyear')" data-occ="newyear"
+                                    class="occ-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1E1C1A] text-white transition">
+                                    🎆 สวัสดีปีใหม่ 2027
+                                </button>
+                                <button type="button" onclick="selectOccasion('celebrate')" data-occ="celebrate"
+                                    class="occ-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 hover:bg-white text-stone-700 border border-stone-200 transition">
+                                    🥂 ฉลองเริ่มต้นปีใหม่
+                                </button>
+                                <button type="button" onclick="selectOccasion('luck')" data-occ="luck"
+                                    class="occ-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 hover:bg-white text-stone-700 border border-stone-200 transition">
+                                    🌟 ขอให้โชคดีตลอดปี
+                                </button>
+                                <button type="button" onclick="selectOccasion('gratitude')" data-occ="gratitude"
+                                    class="occ-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 hover:bg-white text-stone-700 border border-stone-200 transition">
+                                    💝 ขอบคุณสำหรับปีที่ผ่านมา
+                                </button>
+                                <button type="button" onclick="selectOccasion('career')" data-occ="career"
+                                    class="occ-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 hover:bg-white text-stone-700 border border-stone-200 transition">
+                                    💼 การงานและการเรียนปังๆ
+                                </button>
+                                <button type="button" onclick="selectOccasion('family')" data-occ="family"
+                                    class="occ-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 hover:bg-white text-stone-700 border border-stone-200 transition">
+                                    🏡 อวยพรครอบครัว
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- To & From Inputs -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-medium text-stone-600 mb-1">ผู้รับ (To) *</label>
+                                <input type="text" id="inputTo" placeholder="เช่น น้องมิ้นท์, คนพิเศษของฉัน" maxlength="36"
+                                    class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-stone-200 text-sm focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-200 transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-stone-600 mb-1">ผู้ส่ง (From) *</label>
+                                <input type="text" id="inputFrom" placeholder="เช่น พี่บอส, Secret Admirer" maxlength="36"
+                                    class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-stone-200 text-sm focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-200 transition">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: 3D Minimalist Bouquet Selection -->
+                    <div class="glass-panel rounded-3xl p-5 sm:p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-amber-700 bg-amber-100/80 px-3 py-1 rounded-full">
+                                02 • ช่อดอกไม้มินิมอล 3 มิติในกล่อง
+                            </span>
+                            <span class="text-[11px] text-stone-500">เลือกชนิดดอกไม้ที่สื่อความหมาย</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <button type="button" onclick="selectFlower('sunflower')" data-flower="sunflower"
+                                class="flower-btn p-3 rounded-2xl border-2 border-[#1E1C1A] bg-amber-50/90 text-left transition">
+                                <div class="text-2xl mb-1">🌻</div>
+                                <div class="text-xs font-bold text-[#1E1C1A]">ทานตะวัน</div>
+                                <div class="text-[10px] text-stone-500">ความสดใสรับปี 2027</div>
+                            </button>
+
+                            <button type="button" onclick="selectFlower('rose')" data-flower="rose"
+                                class="flower-btn p-3 rounded-2xl border border-stone-200 bg-white/80 hover:bg-white text-left transition">
+                                <div class="text-2xl mb-1">🌹</div>
+                                <div class="text-xs font-bold text-[#1E1C1A]">กุหลาบชมพู</div>
+                                <div class="text-[10px] text-stone-500">ความรักและมิตรภาพ</div>
+                            </button>
+
+                            <button type="button" onclick="selectFlower('tulip')" data-flower="tulip"
+                                class="flower-btn p-3 rounded-2xl border border-stone-200 bg-white/80 hover:bg-white text-left transition">
+                                <div class="text-2xl mb-1">🌷</div>
+                                <div class="text-xs font-bold text-[#1E1C1A]">ทิวลิปพาสเทล</div>
+                                <div class="text-[10px] text-stone-500">เริ่มต้นศักราชใหม่</div>
+                            </button>
+
+                            <button type="button" onclick="selectFlower('lavender')" data-flower="lavender"
+                                class="flower-btn p-3 rounded-2xl border border-stone-200 bg-white/80 hover:bg-white text-left transition">
+                                <div class="text-2xl mb-1">🪻</div>
+                                <div class="text-xs font-bold text-[#1E1C1A]">ลาเวนเดอร์</div>
+                                <div class="text-[10px] text-stone-500">ความสุขสงบตลอดปี</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Greeting Letter -->
+                    <div class="glass-panel rounded-3xl p-5 sm:p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-amber-700 bg-amber-100/80 px-3 py-1 rounded-full">
+                                03 • จดหมายอวยพรในซองตั้งพิงตราครั่ง
+                            </span>
+                            <button type="button" onclick="fillRandomGreeting()"
+                                class="text-xs font-medium text-amber-800 bg-amber-200/70 hover:bg-amber-200 px-3 py-1 rounded-full transition flex items-center gap-1 active:scale-95">
+                                <span>🎲</span> สุ่มคำอวยพรปีใหม่
+                            </button>
+                        </div>
+
+                        <textarea id="inputMessage" rows="4" maxlength="320"
+                            placeholder="เขียนข้อความอวยพรหรือความในใจที่จะซ่อนไว้ในซองจดหมายตราประทับครั่ง..."
+                            class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-stone-200 text-sm leading-relaxed focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-200 transition resize-none"></textarea>
+                        <div class="flex justify-between text-[11px] text-stone-400 mt-1.5">
+                            <span>จัดวางตั้งพิงในร่องโฟมกันกระแทกด้านในกล่อง</span>
+                            <span><span id="msgCharCount">0</span>/320</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN (5 Cols): Polaroid Camera Studio & Share Actions -->
+                <div class="lg:col-span-5 space-y-5 flex flex-col justify-between">
+
+                    <!-- Card 4: Polaroid Camera & Photo Customizer -->
+                    <div class="glass-panel rounded-3xl p-5 sm:p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-amber-700 bg-amber-100/80 px-3 py-1 rounded-full">
+                                    04 • ฟิล์มกล้องโพลารอยด์
+                                </span>
+                                <span class="text-[11px] text-stone-500">ถ่ายและล้างฟิล์มได้จริง</span>
+                            </div>
+
+                            <!-- Live Polaroid Frame Preview -->
+                            <div class="bg-white p-3.5 pb-5 rounded-2xl shadow-lg border border-stone-200/90 max-w-[260px] mx-auto my-3 rotate-1 transition-transform hover:rotate-0">
+                                <div class="relative aspect-square w-full rounded-xl overflow-hidden bg-stone-100 border border-stone-200">
+                                    <img id="previewPolaroidImg" src="" alt="Polaroid Preview" class="w-full h-full object-cover">
+                                </div>
+                                <p id="previewPolaroidCaption" class="font-handwriting text-xl text-center text-stone-700 mt-2.5 truncate px-1">
+                                    Happy New Year 2027 ✨
+                                </p>
+                            </div>
+
+                            <!-- Photo Source Switcher (Upload Real Photo vs Illustrated Presets) -->
+                            <div class="space-y-3 mt-4">
+                                <div class="flex items-center gap-2">
+                                    <label class="flex-1 cursor-pointer py-2.5 px-3 rounded-xl bg-[#1E1C1A] hover:bg-stone-800 text-white text-xs font-medium text-center transition flex items-center justify-center gap-1.5">
+                                        <span>📷</span> อัปโหลดรูปของคุณเอง
+                                        <input type="file" id="photoUploadInput" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                                    </label>
+                                    <button type="button" onclick="cyclePresetPhoto()"
+                                        class="py-2.5 px-3 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-xs font-medium text-stone-700 transition">
+                                        🎨 เปลี่ยนภาพวาด
+                                    </button>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-medium text-stone-600 mb-1">แคปชันใต้รูปโพลารอยด์</label>
+                                    <input type="text" id="inputCaption" value="Happy New Year 2027 ✨" maxlength="36"
+                                        oninput="updateCaptionPreview(this.value)"
+                                        placeholder="เช่น Happy New Year 2027!, สวัสดีปีใหม่ ๒๕๗๐"
+                                        class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-stone-200 text-xs sm:text-sm focus:outline-none focus:border-amber-500">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Primary CTA Buttons -->
+                        <div class="pt-5 mt-5 border-t border-stone-200/70 space-y-2.5">
+                            <button type="button" onclick="open3DPreviewMode()"
+                                class="w-full py-3.5 px-5 rounded-2xl bg-white hover:bg-stone-50 border-2 border-[#1E1C1A] text-[#1E1C1A] font-semibold text-sm transition flex items-center justify-center gap-2 active:scale-98">
+                                <span>📦</span> ลองแกะกล่องตัวอย่าง
+                            </button>
+
+                            <button type="button" onclick="generateShareLink()"
+                                class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#1E1C1A] to-stone-800 hover:from-stone-800 hover:to-[#1E1C1A] text-amber-300 font-semibold text-sm shadow-lg transition flex items-center justify-center gap-2 active:scale-98">
+                                <span>🔗</span> สร้างลิงก์ส่งต่อ
+                            </button>
+
+                            <!-- Share URL Output Box -->
+                            <div id="shareResultBox" class="hidden p-3.5 rounded-2xl bg-amber-50/90 border border-amber-300 space-y-2">
+                                <div class="flex items-center justify-between text-[11px] font-semibold text-amber-900">
+                                    <span>🎉 ลิงก์กล่องพัสดุ 3 มิติพร้อมส่งแล้ว!</span>
+                                    <button type="button" onclick="downloadHtmlFile()" class="underline text-amber-700 hover:text-amber-950">
+                                        โหลด index.html
+                                    </button>
+                                </div>
+                                <div class="flex gap-2">
+                                    <input type="text" id="shareUrlInput" readonly
+                                        class="w-full px-3 py-1.5 rounded-xl bg-white border border-amber-200 text-xs text-stone-700 focus:outline-none">
+                                    <button type="button" onclick="copyShareUrl()"
+                                        class="px-3.5 py-1.5 rounded-xl bg-[#1E1C1A] text-amber-300 text-xs font-semibold shrink-0">
+                                        คัดลอก
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 2: 3D INTERACTIVE UNBOXING STAGE (Evening Dusk Scene)         -->
+    <!-- ================================================================== -->
+    <div id="stage3DView" class="hidden fixed inset-0 w-full h-full bg-gradient-to-b from-[#1c161d] via-[#271d29] to-[#382529] overflow-hidden select-none">
+
+        <!-- Three.js WebGL Canvas Container -->
+        <div id="threeContainer" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></div>
+
+        <!-- Top Floating Controls Bar -->
+        <div class="absolute top-0 left-0 right-0 z-20 p-4 sm:p-6 flex items-center justify-between pointer-events-none">
+            <div class="pointer-events-auto flex items-center gap-2">
+                <button id="backToEditorBtn" onclick="returnToCreator()"
+                    class="glass-dark text-amber-100 hover:text-white px-4 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 transition active:scale-95">
+                    <span>←</span> <span id="backBtnLabel">กลับหน้าแก้ไข</span>
+                </button>
+            </div>
+
+            <div class="pointer-events-auto flex items-center gap-2">
+                <!-- Re-seal Box Button (Shown once opened) -->
+                <button id="resealBoxBtn" onclick="reset3DBox()"
+                    class="hidden glass-dark text-amber-200 hover:text-white px-3.5 py-2 rounded-full text-xs font-medium transition active:scale-95">
+                    <span>🔄</span> ปิดกล่องแกะใหม่
+                </button>
+
+                <!-- Ambient Music Box & SFX Toggle Button -->
+                <button id="audioToggleBtn" onclick="toggleAudioSystem()"
+                    class="glass-dark text-amber-200 hover:text-white px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 transition active:scale-95">
+                    <span id="audioIcon">🔇</span>
+                    <span id="audioLabel" class="hidden sm:inline">เพลงกล่องดนตรีปีใหม่: ปิด</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Center-Top Contextual Hint Pill -->
+        <div class="absolute top-16 sm:top-20 left-1/2 -translate-x-1/2 z-20 pointer-events-none w-[92%] max-w-md text-center">
+            <div id="stageHintPill" class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-dark text-amber-100 text-xs sm:text-sm font-medium shadow-lg">
+                <span>✨ ลากเพื่อหมุนดูกล่อง 360° • ซูมเข้า-ออกได้ • แตะที่เทปเพื่อแกะกล่อง</span>
+            </div>
+        </div>
+
+        <!-- Bottom Action Dock (Tactile Buttons for Mobile & Desktop) -->
+        <div class="absolute bottom-5 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 w-[94%] max-w-xl flex flex-col items-center gap-3 pointer-events-none">
+
+            <!-- Step 1: Unbox CTA Button (Before Opening) -->
+            <button id="unboxActionBtn" onclick="triggerUnboxSequence()"
+                class="pointer-events-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 hover:from-amber-200 hover:to-amber-400 text-[#1E1C1A] font-bold text-sm sm:text-base shadow-[0_10px_30px_rgba(245,158,11,0.4)] flex items-center gap-2.5 transition transform hover:scale-105 active:scale-95">
+                <span>✂️</span> แตะกรีดเทปเปิดกล่องพัสดุ
+            </button>
+
+            <!-- Step 2A: Sequential Reveal Step Button (1/3 -> 2/3 -> 3/3) -->
+            <div id="sequentialStepBar" class="hidden pointer-events-auto flex items-center gap-2.5">
+                <button id="inspectCurrentStepBtn" onclick="inspectCurrentRevealedItem()"
+                    class="px-5 py-3 rounded-full bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-[#1E1C1A] font-bold text-xs sm:text-sm shadow-lg flex items-center gap-2 transition active:scale-95">
+                    <span id="currentStepEmoji">💐</span>
+                    <span id="currentStepLabel">เปิดดูช่อดอกไม้ (1/3)</span>
+                </button>
+                <button id="advanceStepBtn" onclick="advanceRevealStage()"
+                    class="glass-dark hover:bg-white/20 text-amber-100 px-4 py-3 rounded-full text-xs sm:text-sm font-semibold border border-amber-300/40 transition active:scale-95">
+                    หยิบชิ้นถัดไป ➔
+                </button>
+            </div>
+
+            <!-- Step 2B: 3 Keepsake Quick-Inspect Dock (Shown Once All 3 Items Are Revealed) -->
+            <div id="keepsakeDock" class="hidden pointer-events-auto w-full grid grid-cols-3 gap-2.5 sm:gap-3">
+                <button onclick="inspectKeepsake('bouquet')"
+                    class="glass-dark hover:bg-white/15 text-amber-50 p-3 rounded-2xl flex flex-col items-center justify-center gap-1 transition active:scale-95 border border-amber-300/30">
+                    <span class="text-xl sm:text-2xl">💐</span>
+                    <span class="text-[11px] sm:text-xs font-semibold">ช่อดอกไม้</span>
+                </button>
+
+                <button onclick="inspectKeepsake('camera')"
+                    class="glass-dark hover:bg-white/15 text-amber-50 p-3 rounded-2xl flex flex-col items-center justify-center gap-1 transition active:scale-95 border border-amber-300/30">
+                    <span class="text-xl sm:text-2xl">📸</span>
+                    <span class="text-[11px] sm:text-xs font-semibold">กล้องโพลารอยด์</span>
+                </button>
+
+                <button onclick="inspectKeepsake('letter')"
+                    class="glass-dark hover:bg-white/15 text-amber-50 p-3 rounded-2xl flex flex-col items-center justify-center gap-1 transition active:scale-95 border border-amber-300/30">
+                    <span class="text-xl sm:text-2xl">💌</span>
+                    <span class="text-[11px] sm:text-xs font-semibold">ซองจดหมาย</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- KEEPSAKE INSPECTION MODALS (Flower / Polaroid / Letter)            -->
+    <!-- ================================================================== -->
+    <div id="keepsakeModalOverlay" class="hidden fixed inset-0 z-40 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeKeepsakeModal(event)">
+
+        <!-- MODAL A: BOUQUET MEANING CARD -->
+        <div id="modalBouquet" class="hidden animate-modal-in w-full max-w-sm bg-[#FAF7F2] text-[#1E1C1A] rounded-3xl p-6 sm:p-7 shadow-2xl border border-amber-300/60 text-center relative" onclick="event.stopPropagation()">
+            <div id="modalFlowerEmoji" class="w-16 h-16 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center text-4xl mx-auto mb-3 shadow-inner">
+                🌻
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-amber-700">Botanical Keepsake</span>
+            <h3 id="modalFlowerTitle" class="font-editorial text-2xl font-bold mt-1">ช่อดอกทานตะวัน</h3>
+            <p id="modalFlowerMeaning" class="text-sm text-stone-600 leading-relaxed mt-3 bg-white/80 p-4 rounded-2xl border border-stone-200/80">
+                ความหมายของดอกไม้
+            </p>
+            <p class="text-xs text-stone-400 mt-4">จัดช่อพิเศษสำหรับ <span id="modalFlowerTo" class="font-semibold text-stone-700">คุณ</span></p>
+            <button onclick="closeKeepsakeModal()" class="mt-5 w-full py-3 rounded-2xl bg-[#1E1C1A] text-amber-300 text-xs sm:text-sm font-semibold hover:bg-stone-800 transition">
+                วางช่อดอกไม้ลงบนเบาะโฟม
+            </button>
+        </div>
+
+        <!-- MODAL B: DEVELOPING POLAROID PHOTO -->
+        <div id="modalPolaroid" class="hidden animate-modal-in w-full max-w-sm bg-[#FAF7F2] text-[#1E1C1A] rounded-3xl p-6 shadow-2xl border border-amber-300/60 text-center relative" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between text-xs text-stone-500 mb-3">
+                <span class="font-semibold text-amber-800 flex items-center gap-1">📸 Instant Polaroid</span>
+                <span id="developingStatusBadge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 font-medium text-[11px]">
+                    กำลังล้างฟิล์ม...
+                </span>
+            </div>
+
+            <!-- Classic White Polaroid Frame -->
+            <div class="bg-white p-3.5 pb-6 rounded-xl shadow-xl border border-stone-200 mx-auto">
+                <div class="aspect-square w-full rounded-lg overflow-hidden bg-stone-900 relative">
+                    <img id="modalPolaroidImg" src="" alt="Developed Polaroid" class="polaroid-photo-frame polaroid-developing w-full h-full object-cover">
+                </div>
+                <p id="modalPolaroidCaption" class="font-handwriting text-2xl text-stone-800 mt-3 px-2">
+                    Happy New Year 2027 ✨
+                </p>
+            </div>
+
+            <div class="mt-5 flex gap-2.5">
+                <button onclick="retakePolaroidFlash()" class="flex-1 py-2.5 rounded-2xl bg-white border border-stone-300 text-xs font-semibold text-stone-700 hover:bg-stone-50 transition">
+                    ⚡ กดแฟลชถ่ายซ้ำ
+                </button>
+                <button onclick="closeKeepsakeModal()" class="flex-1 py-2.5 rounded-2xl bg-[#1E1C1A] text-amber-300 text-xs font-semibold hover:bg-stone-800 transition">
+                    วางกล้องลงบนเบาะโฟม
+                </button>
+            </div>
+        </div>
+
+        <!-- MODAL C: WAX-SEALED GREETING LETTER -->
+        <div id="modalLetter" class="hidden animate-modal-in w-full max-w-md bg-[#FFFDF8] text-[#1E1C1A] rounded-3xl p-7 sm:p-9 shadow-2xl border-2 border-amber-300/80 relative overflow-hidden" onclick="event.stopPropagation()">
+            <!-- Decorative Wax Seal Stamp at Top -->
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-rose-700 to-red-900 border-2 border-amber-300/70 shadow-md flex items-center justify-center text-amber-200 font-editorial font-bold text-sm mx-auto mb-3">
+                ♥
+            </div>
+
+            <div class="text-center">
+                <span id="modalLetterOccasion" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-700">
+                    HAPPY NEW YEAR 2027
+                </span>
+                <h3 class="font-editorial text-2xl sm:text-3xl font-bold mt-1">
+                    ถึง <span id="modalLetterTo">คนพิเศษ</span>
+                </h3>
+                <div class="w-16 h-0.5 bg-amber-400/70 mx-auto my-4"></div>
+            </div>
+
+            <div class="bg-[#FAF6EE] p-5 rounded-2xl border border-amber-200/70 my-2">
+                <p id="modalLetterBody" class="text-sm sm:text-base leading-relaxed text-stone-800 whitespace-pre-line text-center">
+                    ข้อความอวยพร
+                </p>
+            </div>
+
+            <div class="text-center mt-5">
+                <p class="text-[11px] uppercase tracking-widest text-stone-400">ด้วยความปรารถนาดีจาก</p>
+                <p id="modalLetterFrom" class="font-editorial text-lg font-bold text-stone-800 mt-0.5">ผู้ส่ง</p>
+            </div>
+
+            <button onclick="closeKeepsakeModal()" class="mt-6 w-full py-3 rounded-2xl bg-[#1E1C1A] text-amber-300 text-xs sm:text-sm font-semibold hover:bg-stone-800 transition">
+                วางซองจดหมายตั้งพิงในร่องโฟม
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. DATA PRESETS & APPLICATION STATE (HAPPY NEW YEAR 2027 THEME)
+           ===================================================================== */
+        const OCCASION_META = {
+            newyear:   { label: 'HAPPY NEW YEAR 2027', tag: 'สวัสดีปีใหม่ 2027', defaultMsg: 'สวัสดีปีใหม่ 2027 นะครับ! ขอให้ปีนี้เป็นปีที่ใจดีกับเธอมากๆ เต็มไปด้วยรอยยิ้ม สุขภาพแข็งแรง และสมหวังในทุกสิ่งที่ตั้งใจไว้เลยนะ 🎆✨' },
+            celebrate: { label: 'CHEERS TO 2027', tag: 'ฉลองเริ่มต้นปีใหม่', defaultMsg: 'Happy New Year 2027! ขอบคุณที่อยู่เคียงข้างและสร้างเสียงหัวเราะด้วยกันเสมอมา ปีใหม่นี้ขอให้เราได้ไปเที่ยว กินของอร่อย และมีความสุขด้วยกันอีกเยอะๆ เลยนะ 🥂🎉' },
+            luck:      { label: 'BLESSINGS FOR 2027', tag: 'ขอให้โชคดีตลอดปี', defaultMsg: 'สวัสดีปีใหม่ 2570 ขอให้แสงพลุแห่งปีใหม่นำพาความโชคดี โอกาสดีๆ และความมั่งคั่งมาสู่ชีวิต คิดหวังสิ่งใดขอให้สำเร็จดังปรารถนาทุกประการครับ 🌟💫' },
+            gratitude: { label: 'THANK YOU & HNY 2027', tag: 'ขอบคุณสำหรับปีที่ผ่านมา', defaultMsg: 'ขอบคุณที่เป็นเรื่องราวดีๆ และเป็นความสบายใจให้กันตลอดปีที่ผ่านมา ขอให้ปี 2027 มอบความอบอุ่นหัวใจและรอยยิ้มให้เธอในทุกๆ เช้าเลยนะ 💝🌷' },
+            career:    { label: 'SUCCESS IN 2027', tag: 'การงานและการเรียนปังๆ', defaultMsg: 'ปีใหม่ 2027 นี้ ขอให้การงานราบรื่น เติบโตก้าวหน้า โปรเจกต์ผ่านฉลุย การเรียนปังๆ มีพลังบวกเต็มเปี่ยม และเฮงๆ ปังๆ ตลอดทั้งปีเลยนะ 💼🚀' },
+            family:    { label: 'WARM WISHES 2027', tag: 'อวยพรครอบครัว', defaultMsg: 'สวัสดีปีใหม่ ๒๕๗๐ ขอให้คุณพ่อคุณแม่และครอบครัวมีสุขภาพร่างกายแข็งแรง มีความสุขกายสบายใจ อยู่เป็นร่มโพธิ์ร่มไทรและรอยยิ้มให้ลูกหลานไปนานๆ นะครับ 🏡❤️' }
+        };
+
+        const FLOWER_META = {
+            sunflower: {
+                emoji: '🌻',
+                name: 'ช่อดอกทานตะวันรับปีใหม่ (New Year Sunflower)',
+                meaning: '“ความสดใส พลังบวก และความหวังใหม่ในปี 2027” — ขอให้ทุกวันในปีใหม่นี้สว่างไสวและเต็มไปด้วยรอยยิ้มที่อบอุ่นเหมือนดอกทานตะวันเสมอ',
+                petalColor: 0xEAB308,
+                innerColor: 0xCA8A04,
+                centerColor: 0x3B2314
+            },
+            rose: {
+                emoji: '🌹',
+                name: 'ช่อดอกกุหลาบชมพู (Blush Rose 2027)',
+                meaning: '“ความรัก ความปรารถนาดี และมิตรภาพที่งดงาม” — ขอบคุณที่อยู่ด้วยกันมาตลอดปี และขอส่งความห่วงใยต้อนรับปีใหม่ 2027',
+                petalColor: 0xF4A9B8,
+                innerColor: 0xE17A91,
+                centerColor: 0x9F3A52
+            },
+            tulip: {
+                emoji: '🌷',
+                name: 'ช่อดอกทิวลิปพาสเทล (New Beginning Tulip)',
+                meaning: '“การเริ่มต้นศักราชใหม่ 2027 ที่งดงามและราบรื่น” — ขอให้ทุกก้าวต่อจากนี้เต็มไปด้วยโอกาสดีๆ และความสมหวัง',
+                petalColor: 0xF6B8B8,
+                innerColor: 0xFAD4C8,
+                centerColor: 0xF3D078
+            },
+            lavender: {
+                emoji: '🪻',
+                name: 'ช่อดอกลาเวนเดอร์ (Serenity Lavender 2027)',
+                meaning: '“ความสงบสุข ความสบายใจ และความโชคดีตลอดปี 2570” — ขอให้ปีนี้เป็นปีที่ใจดีกับเธอและเต็มไปด้วยความทรงจำที่แสนพิเศษ',
+                petalColor: 0xA78BFA,
+                innerColor: 0x8B5CF6,
+                centerColor: 0x5B21B6
+            }
+        };
+
+        const PRESET_POLAROID_SCENES = [
+            { title: 'Fireworks 2027 🎆', bg1: '#0F172A', bg2: '#311042', sun: '#FDE047', hill: '#1E1B4B', isFireworks: true },
+            { title: 'First Sunrise 2027 🌅', bg1: '#FDBA74', bg2: '#F472B6', sun: '#FEF08A', hill: '#4C1D95', isFireworks: false },
+            { title: 'Starry Wishes 2027 ✨', bg1: '#1E1B4B', bg2: '#172554', sun: '#FDE68A', hill: '#090D16', isFireworks: true }
+        ];
+
+        let parcelState = {
+            occasion: 'newyear',
+            to: '',
+            from: '',
+            flower: 'sunflower',
+            message: OCCASION_META.newyear.defaultMsg,
+            caption: 'Happy New Year 2027 ✨',
+            photoDataUrl: ''
+        };
+
+        let presetSceneIdx = 0;
+        let isRecipientDirectLink = false;
+
+        /* =====================================================================
+           2. INITIALIZATION & URL HASH PARSING
+           ===================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            parcelState.photoDataUrl = renderPresetPolaroidDataUrl(0);
+            document.getElementById('previewPolaroidImg').src = parcelState.photoDataUrl;
+            document.getElementById('inputMessage').value = parcelState.message;
+            document.getElementById('msgCharCount').textContent = parcelState.message.length;
+
+            document.getElementById('inputMessage').addEventListener('input', (e) => {
+                document.getElementById('msgCharCount').textContent = e.target.value.length;
+            });
+
+            // Check if opened via shared link (#d=...)
+            const hash = window.location.hash;
+            const search = new URLSearchParams(window.location.search);
+            let encoded = null;
+            if (hash && hash.startsWith('#d=')) encoded = hash.slice(3);
+            else if (search.has('d')) encoded = search.get('d');
+
+            if (encoded) {
+                const decoded = decodeStateSafe(encoded);
+                if (decoded && (decoded.t || decoded.m)) {
+                    parcelState.occasion = OCCASION_META[decoded.o] ? decoded.o : 'newyear';
+                    parcelState.to = decoded.t || 'คนพิเศษ';
+                    parcelState.from = decoded.f || 'ผู้ที่ปรารถนาดี';
+                    parcelState.flower = FLOWER_META[decoded.fl] ? decoded.fl : 'sunflower';
+                    parcelState.message = decoded.m || OCCASION_META[parcelState.occasion].defaultMsg;
+                    parcelState.caption = decoded.c || 'Happy New Year 2027 ✨';
+                    parcelState.photoDataUrl = decoded.p || renderPresetPolaroidDataUrl(0);
+
+                    isRecipientDirectLink = true;
+                    document.getElementById('backBtnLabel').textContent = 'สร้างการ์ดของตัวเอง';
+                    launch3DStage();
+                    return;
+                }
+            }
+        });
+
+        /* =====================================================================
+           3. CREATOR STUDIO CONTROLS
+           ===================================================================== */
+        function selectOccasion(key) {
+            parcelState.occasion = key;
+            document.querySelectorAll('.occ-btn').forEach(btn => {
+                if (btn.dataset.occ === key) {
+                    btn.className = 'occ-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1E1C1A] text-white transition';
+                } else {
+                    btn.className = 'occ-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 hover:bg-white text-stone-700 border border-stone-200 transition';
+                }
+            });
+
+            const msgBox = document.getElementById('inputMessage');
+            msgBox.value = OCCASION_META[key].defaultMsg;
+            document.getElementById('msgCharCount').textContent = msgBox.value.length;
+        }
+
+        function selectFlower(key) {
+            parcelState.flower = key;
+            document.querySelectorAll('.flower-btn').forEach(btn => {
+                if (btn.dataset.flower === key) {
+                    btn.className = 'flower-btn p-3 rounded-2xl border-2 border-[#1E1C1A] bg-amber-50/90 text-left transition';
+                } else {
+                    btn.className = 'flower-btn p-3 rounded-2xl border border-stone-200 bg-white/80 hover:bg-white text-left transition';
+                }
+            });
+        }
+
+        function fillRandomGreeting() {
+            const currentOcc = parcelState.occasion;
+            const pool = [
+                OCCASION_META[currentOcc].defaultMsg,
+                "สวัสดีปีใหม่ 2027! ขอให้เป็นปีทองของคุณ หยิบจับอะไรก็เป็นเงินเป็นทอง มีแต่ข่าวดีเข้ามาให้ชื่นใจตั้งแต่ต้นปีจนถึงปลายปีเลย 🪙🌟",
+                "Happy New Year 2027! ขอให้ปีใหม่นี้มอบแต่ความสบายใจ หลับฝันดีทุกคืน ตื่นมาพร้อมความสดชื่น และมีเรื่องราวดีๆ ให้ยิ้มได้ในทุกเช้าครับ ☀️🥂",
+                "สวัสดีปีใหม่คนเก่ง! ปีที่ผ่านมาเธอทำได้ดีมากแล้ว ปี 2027 นี้ขอให้รางวัลชีวิตตอบแทนความพยายามของเธออย่างคุ้มค่า เฮงๆ ปังๆ ตลอดปีเลยนะ 🎆❤️"
+            ];
+            const msgBox = document.getElementById('inputMessage');
+            let nextMsg;
+            do {
+                nextMsg = pool[Math.floor(Math.random() * pool.length)];
+            } while (nextMsg === msgBox.value && pool.length > 1);
+
+            msgBox.value = nextMsg;
+            document.getElementById('msgCharCount').textContent = nextMsg.length;
+            showToast('🎲 สุ่มคำอวยพรปีใหม่ 2027 เรียบร้อย!');
+        }
+
+        function renderPresetPolaroidDataUrl(idx) {
+            const scene = PRESET_POLAROID_SCENES[idx % PRESET_POLAROID_SCENES.length];
+            const c = document.createElement('canvas');
+            c.width = 420;
+            c.height = 420;
+            const ctx = c.getContext('2d');
+
+            const grad = ctx.createLinearGradient(0, 0, 0, 420);
+            grad.addColorStop(0, scene.bg1);
+            grad.addColorStop(1, scene.bg2);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 420, 420);
+
+            // Sun / Moon
+            ctx.beginPath();
+            ctx.arc(300, 112, 46, 0, Math.PI * 2);
+            ctx.fillStyle = scene.sun;
+            ctx.fill();
+
+            // Festive Firework Bursts
+            if (scene.isFireworks) {
+                const bursts = [
+                    { cx: 135, cy: 125, color: '#FACC15', r: 58 },
+                    { cx: 245, cy: 190, color: '#F472B6', r: 44 }
+                ];
+                bursts.forEach(b => {
+                    ctx.strokeStyle = b.color;
+                    ctx.lineWidth = 2.6;
+                    for (let a = 0; a < 14; a++) {
+                        const ang = (a / 14) * Math.PI * 2;
+                        ctx.beginPath();
+                        ctx.moveTo(b.cx + Math.cos(ang) * 10, b.cy + Math.sin(ang) * 10);
+                        ctx.lineTo(b.cx + Math.cos(ang) * b.r, b.cy + Math.sin(ang) * b.r);
+                        ctx.stroke();
+                    }
+                });
+            }
+
+            // Soft Horizon Hills
+            ctx.beginPath();
+            ctx.moveTo(0, 320);
+            ctx.quadraticCurveTo(145, 250, 275, 315);
+            ctx.quadraticCurveTo(355, 345, 420, 290);
+            ctx.lineTo(420, 420);
+            ctx.lineTo(0, 420);
+            ctx.closePath();
+            ctx.fillStyle = scene.hill;
+            ctx.fill();
+
+            // Gold "2027" Emblem on Horizon
+            ctx.fillStyle = '#FDE68A';
+            ctx.font = 'bold 36px Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('2027', 210, 382);
+
+            // Sparkles
+            ctx.fillStyle = '#FFFFFF';
+            [[72, 72], [190, 56], [360, 190], [105, 205]].forEach(([sx, sy]) => {
+                ctx.beginPath();
+                ctx.arc(sx, sy, 3, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            return c.toDataURL('image/jpeg', 0.85);
+        }
+
+        function cyclePresetPhoto() {
+            presetSceneIdx = (presetSceneIdx + 1) % PRESET_POLAROID_SCENES.length;
+            const dataUrl = renderPresetPolaroidDataUrl(presetSceneIdx);
+            parcelState.photoDataUrl = dataUrl;
+            document.getElementById('previewPolaroidImg').src = dataUrl;
+            showToast('🎨 เปลี่ยนภาพวาดโพลารอยด์แล้ว');
+        }
+
+        // Auto-compress uploaded photo via canvas to max 420px JPEG quality 0.65
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const maxDim = 420;
+                    const canvas = document.createElement('canvas');
+                    canvas.width = maxDim;
+                    canvas.height = maxDim;
+                    const ctx = canvas.getContext('2d');
+
+                    const minSide = Math.min(img.width, img.height);
+                    const sx = (img.width - minSide) / 2;
+                    const sy = (img.height - minSide) / 2;
+
+                    ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, maxDim, maxDim);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.65);
+
+                    parcelState.photoDataUrl = compressedDataUrl;
+                    document.getElementById('previewPolaroidImg').src = compressedDataUrl;
+                    showToast('📷 อัปโหลดและย่อขนาดรูปโพลารอยด์เรียบร้อย!');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateCaptionPreview(val) {
+            parcelState.caption = val;
+            document.getElementById('previewPolaroidCaption').textContent = val || 'Happy New Year 2027 ✨';
+        }
+
+        function syncCreatorInputs(allowSampleFallback = false) {
+            let toVal = document.getElementById('inputTo').value.trim();
+            let fromVal = document.getElementById('inputFrom').value.trim();
+            let msgVal = document.getElementById('inputMessage').value.trim();
+            const capVal = document.getElementById('inputCaption').value.trim();
+
+            if (allowSampleFallback) {
+                toVal = toVal || 'คนพิเศษของฉัน';
+                fromVal = fromVal || 'ผู้ที่ปรารถนาดี';
+                msgVal = msgVal || OCCASION_META[parcelState.occasion].defaultMsg;
+            } else if (!toVal || !fromVal || !msgVal) {
+                showToast('⚠️ กรุณากรอกชื่อผู้รับ ชื่อผู้ส่ง และข้อความอวยพรให้ครบถ้วน');
+                return false;
+            }
+
+            parcelState.to = toVal;
+            parcelState.from = fromVal;
+            parcelState.message = msgVal;
+            parcelState.caption = capVal || 'Happy New Year 2027 ✨';
+            return true;
+        }
+
+        function open3DPreviewMode() {
+            if (!syncCreatorInputs(true)) return;
+            isRecipientDirectLink = false;
+            document.getElementById('backBtnLabel').textContent = 'กลับหน้าแก้ไข';
+            launch3DStage();
+        }
+
+        function generateShareLink() {
+            if (!syncCreatorInputs(false)) return;
+
+            const compactPayload = {
+                o: parcelState.occasion,
+                t: parcelState.to,
+                f: parcelState.from,
+                fl: parcelState.flower,
+                m: parcelState.message,
+                c: parcelState.caption,
+                p: parcelState.photoDataUrl
+            };
+
+            const encoded = encodeStateSafe(compactPayload);
+            const baseUrl = window.location.href.split('#')[0].split('?')[0];
+            const fullUrl = `${baseUrl}#d=${encoded}`;
+
+            try {
+                if (window.location.protocol !== 'blob:') {
+                    window.history.replaceState(null, '', `#d=${encoded}`);
+                }
+            } catch (err) {}
+
+            document.getElementById('shareUrlInput').value = fullUrl;
+            document.getElementById('shareResultBox').classList.remove('hidden');
+
+            copyStringFallback(fullUrl);
+            showToast('🔗 คัดลอกลิงก์กล่องพัสดุ 3 มิติเรียบร้อย! ส่งให้เพื่อนได้เลย');
+        }
+
+        function copyShareUrl() {
+            const val = document.getElementById('shareUrlInput').value;
+            copyStringFallback(val);
+            showToast('📋 คัดลอกลิงก์อีกครั้งแล้ว!');
+        }
+
+        function copyStringFallback(str) {
+            const ta = document.createElement('textarea');
+            ta.value = str;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        // One-Click Download full standalone index.html file
+        function downloadHtmlFile() {
+            try {
+                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('⬇️ ดาวน์โหลดไฟล์ index.html เรียบร้อย! นำไปอัปโหลดขึ้น GitHub ได้เลย');
+            } catch (e) {
+                showToast('⚠️ ไม่สามารถดาวน์โหลดอัตโนมัติได้ กรุณาคัดลอกโค้ดจากปุ่ม Code');
+            }
+        }
+
+        function encodeStateSafe(obj) {
+            try {
+                const bytes = new TextEncoder().encode(JSON.stringify(obj));
+                let bin = '';
+                for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+                return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            } catch (e) { return ''; }
+        }
+
+        function decodeStateSafe(str) {
+            try {
+                let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+                while (b64.length % 4) b64 += '=';
+                const bin = atob(b64);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                return JSON.parse(new TextDecoder().decode(bytes));
+            } catch (e) { return null; }
+        }
+
+        /* =====================================================================
+           4. THREE.JS 3D INTERACTIVE UNBOXING SCENE (EVENING DUSK + FOAM BED)
+           ===================================================================== */
+        let scene, camera, renderer, parcelGroup, keepsakesGroup;
+        let flapLeft, flapRight, flapFront, flapBack, tapeMesh;
+        let bouquetGroup, cameraGroup, envelopeGroup;
+        let interactiveTargets = [];
+        let is3DInitialized = false;
+
+        // Orbit & Zoom Camera Controls State
+        let isDragging = false;
+        let dragMoved = false;
+        let prevPointer = { x: 0, y: 0 };
+        let targetRotY = 0.36;
+        let targetRotX = 0.42;
+        let currentRotY = 0.36;
+        let currentRotX = 0.42;
+        let targetZoom = 5.4;
+        let currentZoom = 5.4;
+        let initialPinchDist = 0;
+
+        // Unboxing & Sequential Reveal Animation State
+        let boxStage = 'closed'; // 'closed' | 'opening' | 'opened'
+        let tapeProgress = 0;
+        let flapProgress = 0;
+        let revealStep = 0;      // 0 = closed, 1 = bouquet, 2 = camera, 3 = upright envelope
+        let activeModalItem = null;
+
+        // Surface Y of the interior molded foam bed in parcelGroup local coordinates
+        const FOAM_TOP_Y = -0.34;
+
+        // Grounded resting coordinates on the molded foam bed & spotlight coordinates
+        const restingTransforms = {
+            bouquet:  { pos: new THREE.Vector3(-0.74, FOAM_TOP_Y + 0.25,  0.04), scale: 1.32, rotX: 0.12,  rotY: 0.32,  rotZ: 0.06 },
+            camera:   { pos: new THREE.Vector3(-0.02, FOAM_TOP_Y + 0.01,  0.16), scale: 1.34, rotX: 0.0,   rotY: -0.14, rotZ: 0.0  },
+            envelope: { pos: new THREE.Vector3( 0.78, FOAM_TOP_Y - 0.01, -0.06), scale: 1.36, rotX: -0.31, rotY: -0.22, rotZ: 0.02 }
+        };
+
+        const itemTargets = {
+            bouquet:  { pos: new THREE.Vector3(0, FOAM_TOP_Y, 0), scale: 0.01, rotX: 0.14,  rotY: 0.22,  rotZ: 0.05 },
+            camera:   { pos: new THREE.Vector3(0, FOAM_TOP_Y, 0), scale: 0.01, rotX: 0.08,  rotY: -0.22, rotZ: 0.0  },
+            envelope: { pos: new THREE.Vector3(0, FOAM_TOP_Y, 0), scale: 0.01, rotX: -0.22, rotY: 0.08,  rotZ: 0.0  }
+        };
+
+        function launch3DStage() {
+            document.getElementById('creatorView').classList.add('hidden');
+            document.getElementById('stage3DView').classList.remove('hidden');
+
+            if (!is3DInitialized) {
+                initThreeScene();
+                is3DInitialized = true;
+            } else {
+                rebuildDynamic3DAssets();
+            }
+
+            reset3DBox();
+        }
+
+        function returnToCreator() {
+            stopAmbientMusicBox();
+            document.getElementById('stage3DView').classList.add('hidden');
+            document.getElementById('creatorView').classList.remove('hidden');
+
+            if (isRecipientDirectLink) {
+                document.getElementById('inputTo').value = parcelState.to;
+                document.getElementById('inputFrom').value = parcelState.from;
+                document.getElementById('inputMessage').value = parcelState.message;
+                document.getElementById('inputCaption').value = parcelState.caption;
+                document.getElementById('previewPolaroidImg').src = parcelState.photoDataUrl;
+                document.getElementById('previewPolaroidCaption').textContent = parcelState.caption;
+                selectFlower(parcelState.flower);
+                try {
+                    if (window.location.protocol !== 'blob:') {
+                        window.history.replaceState(null, '', window.location.pathname);
+                    }
+                } catch (e) {}
+            }
+        }
+
+        function initThreeScene() {
+            const container = document.getElementById('threeContainer');
+            const width = container.clientWidth || window.innerWidth;
+            const height = container.clientHeight || window.innerHeight;
+
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x1c161d);
+
+            camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+            camera.position.set(0, 2.25, currentZoom);
+            camera.lookAt(0, 0.2, 0);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.08;
+            container.appendChild(renderer.domElement);
+
+            // Studio Evening Environment Reflections
+            const pmremGenerator = new THREE.PMREMGenerator(renderer);
+            const envScene = new THREE.Scene();
+            envScene.background = new THREE.Color(0x2d1e2f);
+            const warmPanel = new THREE.Mesh(
+                new THREE.PlaneGeometry(10, 10),
+                new THREE.MeshBasicMaterial({ color: 0xffcc80, side: THREE.DoubleSide })
+            );
+            warmPanel.position.set(5, 6, 5);
+            warmPanel.lookAt(0, 0, 0);
+            envScene.add(warmPanel);
+            scene.environment = pmremGenerator.fromScene(envScene).texture;
+
+            // Golden Hour / Evening Dusk Lighting Rig
+            const ambientLight = new THREE.HemisphereLight(0xffd6a5, 0x241b35, 0.72);
+            scene.add(ambientLight);
+
+            // Warm Amber Sunset Key Light (#ffb76b)
+            const sunKeyLight = new THREE.DirectionalLight(0xffb76b, 1.55);
+            sunKeyLight.position.set(4.5, 5.4, 4.2);
+            sunKeyLight.castShadow = true;
+            sunKeyLight.shadow.mapSize.width = 1024;
+            sunKeyLight.shadow.mapSize.height = 1024;
+            sunKeyLight.shadow.camera.near = 1;
+            sunKeyLight.shadow.camera.far = 16;
+            sunKeyLight.shadow.bias = -0.0005;
+            scene.add(sunKeyLight);
+
+            // Cool Twilight Fill Light (#818cf8)
+            const duskRimLight = new THREE.DirectionalLight(0x818cf8, 0.65);
+            duskRimLight.position.set(-4.5, 3.5, -3.5);
+            scene.add(duskRimLight);
+
+            // Soft Ground Contact Shadow Plane
+            const groundPlane = new THREE.Mesh(
+                new THREE.PlaneGeometry(20, 20),
+                new THREE.ShadowMaterial({ opacity: 0.42 })
+            );
+            groundPlane.rotation.x = -Math.PI / 2;
+            groundPlane.position.y = -0.92;
+            groundPlane.receiveShadow = true;
+            scene.add(groundPlane);
+
+            buildParcelAndKeepsakes();
+            bindStagePointerEvents(renderer.domElement);
+
+            window.addEventListener('resize', () => {
+                if (!renderer) return;
+                const w = container.clientWidth || window.innerWidth;
+                const h = container.clientHeight || window.innerHeight;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+            });
+
+            animate3D();
+        }
+
+        function rebuildDynamic3DAssets() {
+            if (parcelGroup) {
+                scene.remove(parcelGroup);
+            }
+            interactiveTargets = [];
+            buildParcelAndKeepsakes();
+        }
+
+        /* =====================================================================
+           5. PROCEDURAL PBR TEXTURES (CARDBOARD, FOAM, LEATHER, LINEN, TAPE)
+           ===================================================================== */
+        function createNoiseBumpTexture(type) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 256;
+            canvas.height = 256;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#808080';
+            ctx.fillRect(0, 0, 256, 256);
+
+            if (type === 'kraft') {
+                for (let i = 0; i < 4500; i++) {
+                    const x = Math.random() * 256;
+                    const y = Math.random() * 256;
+                    ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+                    ctx.fillRect(x, y, 2, 1);
+                }
+            } else if (type === 'leather') {
+                for (let i = 0; i < 3200; i++) {
+                    const x = Math.random() * 256;
+                    const y = Math.random() * 256;
+                    ctx.beginPath();
+                    ctx.arc(x, y, 1.4, 0, Math.PI * 2);
+                    ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.16)';
+                    ctx.fill();
+                }
+            } else if (type === 'linen') {
+                ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+                ctx.lineWidth = 1;
+                for (let i = 0; i < 256; i += 4) {
+                    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 256); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(256, i); ctx.stroke();
+                }
+            } else if (type === 'seed') {
+                for (let i = 0; i < 1400; i++) {
+                    const x = Math.random() * 256;
+                    const y = Math.random() * 256;
+                    ctx.beginPath();
+                    ctx.arc(x, y, 2, 0, Math.PI * 2);
+                    ctx.fillStyle = Math.random() > 0.4 ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.32)';
+                    ctx.fill();
+                }
+            }
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.wrapS = THREE.RepeatWrapping;
+            tex.wrapT = THREE.RepeatWrapping;
+            return tex;
+        }
+
+        function createFoamTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+
+            // Warm champagne-cream velvety foam base
+            ctx.fillStyle = '#efe5d6';
+            ctx.fillRect(0, 0, 512, 512);
+
+            // Micro-cellular foam pores & velvet sheen noise
+            const imgData = ctx.getImageData(0, 0, 512, 512);
+            const data = imgData.data;
+            for (let i = 0; i < data.length; i += 4) {
+                const micro = (Math.random() - 0.5) * 18;
+                data[i] = Math.min(255, Math.max(0, data[i] + micro));
+                data[i + 1] = Math.min(255, Math.max(0, data[i + 1] + micro));
+                data[i + 2] = Math.min(255, Math.max(0, data[i + 2] + micro));
+            }
+            ctx.putImageData(imgData, 0, 0);
+
+            // Subtle open-cell foam speckles
+            for (let i = 0; i < 4200; i++) {
+                const x = Math.random() * 512;
+                const y = Math.random() * 512;
+                const r = 0.5 + Math.random() * 1.1;
+                ctx.fillStyle = Math.random() > 0.45 ? 'rgba(182, 165, 142, 0.18)' : 'rgba(255, 252, 246, 0.24)';
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.wrapS = THREE.RepeatWrapping;
+            tex.wrapT = THREE.RepeatWrapping;
+            tex.repeat.set(3, 2);
+            tex.anisotropy = 4;
+            return tex;
+        }
+
+        function createShippingLabelTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 340;
+            const ctx = canvas.getContext('2d');
+
+            // Cream Paper Label Background
+            ctx.fillStyle = '#FDFBF7';
+            ctx.fillRect(0, 0, 512, 340);
+
+            // Outer Border
+            ctx.strokeStyle = '#1E1C1A';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(12, 12, 488, 316);
+
+            // Header Strip
+            ctx.fillStyle = '#1E1C1A';
+            ctx.fillRect(12, 12, 488, 54);
+            ctx.fillStyle = '#FCD34D';
+            ctx.font = 'bold 21px Prompt, sans-serif';
+            ctx.fillText('HAPPY NEW YEAR 2027 • SPECIAL DELIVERY', 24, 47);
+
+            // Occasion Tag
+            const occInfo = OCCASION_META[parcelState.occasion] || OCCASION_META.newyear;
+            ctx.fillStyle = '#B45309';
+            ctx.font = 'bold 18px Prompt, sans-serif';
+            ctx.fillText(`WISH: ${occInfo.tag}`, 28, 102);
+
+            // Recipient & Sender
+            ctx.fillStyle = '#1E1C1A';
+            ctx.font = 'bold 26px Prompt, sans-serif';
+            ctx.fillText(`TO: ${parcelState.to || 'คนพิเศษ'}`, 28, 152);
+
+            ctx.fillStyle = '#57534E';
+            ctx.font = '500 21px Prompt, sans-serif';
+            ctx.fillText(`FROM: ${parcelState.from || 'ผู้ที่ปรารถนาดี'}`, 28, 194);
+
+            // Decorative Barcode
+            ctx.fillStyle = '#1E1C1A';
+            let bx = 28;
+            for (let i = 0; i < 38; i++) {
+                const bw = (i % 3 === 0) ? 5 : 2;
+                ctx.fillRect(bx, 232, bw, 68);
+                bx += bw + ((i % 2 === 0) ? 4 : 3);
+            }
+
+            // New Year 2027 Gold-Red Stamp
+            ctx.strokeStyle = '#B45309';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(326, 228, 154, 72);
+            ctx.fillStyle = '#B45309';
+            ctx.font = 'bold 17px Prompt, sans-serif';
+            ctx.fillText('NEW YEAR 2027', 339, 260);
+            ctx.fillStyle = '#BE123C';
+            ctx.font = 'bold 13px Prompt, sans-serif';
+            ctx.fillText('BEST WISHES ♥', 352, 284);
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.needsUpdate = true;
+            return tex;
+        }
+
+        function createPolaroidRainbowTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 64;
+            canvas.height = 128;
+            const ctx = canvas.getContext('2d');
+            const stripes = ['#EF4444', '#F97316', '#FACC15', '#22C55E', '#3B82F6'];
+            const w = canvas.width / stripes.length;
+            stripes.forEach((col, i) => {
+                ctx.fillStyle = col;
+                ctx.fillRect(i * w, 0, w + 1, canvas.height);
+            });
+            return new THREE.CanvasTexture(canvas);
+        }
+
+        function createPackingTapeTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 128;
+            const ctx = canvas.getContext('2d');
+
+            const grad = ctx.createLinearGradient(0, 0, 0, 128);
+            grad.addColorStop(0, '#DFC496');
+            grad.addColorStop(0.18, '#EFE0C2');
+            grad.addColorStop(0.5, '#E4CCA0');
+            grad.addColorStop(0.82, '#EFE0C2');
+            grad.addColorStop(1, '#D7BA89');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 512, 128);
+
+            // Subtle adhesive fibers along tape length
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+            ctx.lineWidth = 1;
+            for (let y = 8; y < 128; y += 6) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(512, y);
+                ctx.stroke();
+            }
+
+            // Center seam shadow & glossy edges
+            ctx.fillStyle = 'rgba(120, 82, 38, 0.16)';
+            ctx.fillRect(0, 61, 512, 6);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
+            ctx.fillRect(0, 0, 512, 3);
+            ctx.fillRect(0, 125, 512, 3);
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.needsUpdate = true;
+            return tex;
+        }
+
+        function updateTapePeelMesh(progress) {
+            if (!tapeMesh || !tapeMesh.userData.topStripMesh) return;
+            const { topStripMesh, leftTab, rightTab, tapeMat } = tapeMesh.userData;
+            const geo = topStripMesh.geometry;
+            const posAttr = geo.attributes.position;
+            const { origPos, tapeLen } = geo.userData;
+
+            const halfL = tapeLen / 2;
+            const peelFrontX = -halfL + progress * (tapeLen + 0.55);
+
+            for (let i = 0; i < posAttr.count; i++) {
+                const ox = origPos[i * 3];
+                const oy = origPos[i * 3 + 1];
+                const oz = origPos[i * 3 + 2];
+
+                if (ox < peelFrontX) {
+                    const dist = peelFrontX - ox;
+                    const curlRadius = 0.20;
+                    const theta = dist / curlRadius;
+                    const cx = peelFrontX - Math.sin(theta) * curlRadius * 0.72;
+                    const cy = oy + (1 - Math.cos(theta)) * curlRadius + dist * 0.28;
+                    posAttr.setXYZ(i, cx, cy, oz);
+                } else {
+                    posAttr.setXYZ(i, ox, oy, oz);
+                }
+            }
+            posAttr.needsUpdate = true;
+            geo.computeVertexNormals();
+
+            // Left tab detaches and lifts first, right tab detaches near the end
+            const leftLift = Math.min(1, progress * 3.5);
+            leftTab.rotation.z = -leftLift * 1.15;
+            leftTab.position.y = -0.17 + leftLift * 0.26;
+            leftTab.position.x = -halfL - 0.01 + leftLift * 0.22;
+
+            const rightLift = Math.max(0, (progress - 0.65) / 0.35);
+            rightTab.rotation.z = rightLift * 0.9;
+            rightTab.position.y = -0.17 + rightLift * 0.2;
+
+            const fade = progress > 0.72 ? 1 - (progress - 0.72) / 0.28 : 1;
+            tapeMat.opacity = Math.max(0, 0.96 * fade);
+        }
+
+        function registerInteractiveGroup(group, actionName) {
+            group.traverse(child => {
+                if (child.isMesh) {
+                    child.userData.action = actionName;
+                    interactiveTargets.push(child);
+                }
+            });
+        }
+
+        /* =====================================================================
+           6. BUILD 3D PARCEL BOX, MOLDED FOAM BED, & 3 REALISTIC KEEPSAKES
+           ===================================================================== */
+        function buildParcelAndKeepsakes() {
+            parcelGroup = new THREE.Group();
+
+            const kraftBump = createNoiseBumpTexture('kraft');
+            const foamTex = createFoamTexture();
+            const leatherBump = createNoiseBumpTexture('leather');
+            const linenBump = createNoiseBumpTexture('linen');
+            const seedBump = createNoiseBumpTexture('seed');
+
+            const boxMat = new THREE.MeshStandardMaterial({
+                color: 0xC69C6D,
+                bumpMap: kraftBump,
+                bumpScale: 0.015,
+                roughness: 0.82,
+                metalness: 0.02
+            });
+
+            const innerBoxMat = new THREE.MeshStandardMaterial({
+                color: 0xA87E52,
+                bumpMap: kraftBump,
+                bumpScale: 0.012,
+                roughness: 0.88
+            });
+
+            const boxW = 2.85;
+            const boxH = 1.85;
+            const boxD = 2.20;
+            const wallT = 0.07;
+
+            // 1. Hollow Parcel Box Walls + Bottom
+            const bottomMesh = new THREE.Mesh(new THREE.BoxGeometry(boxW, wallT, boxD), boxMat);
+            bottomMesh.position.y = -boxH / 2 + wallT / 2;
+            bottomMesh.castShadow = true;
+            bottomMesh.receiveShadow = true;
+            parcelGroup.add(bottomMesh);
+
+            // =================================================================
+            // 1.5 INTERIOR MOLDED FOAM CUSHIONING & CRINKLE PAPER SHREDS
+            // =================================================================
+            const foamInsertGroup = new THREE.Group();
+            parcelGroup.add(foamInsertGroup);
+
+            const foamW = boxW - wallT * 2 - 0.02;
+            const foamD = boxD - wallT * 2 - 0.02;
+            const foamBottomY = -boxH / 2 + wallT; // -0.855
+            const foamH = FOAM_TOP_Y - foamBottomY; // ~0.515
+
+            const foamMat = new THREE.MeshStandardMaterial({
+                color: 0xf4eadb,
+                map: foamTex,
+                bumpMap: foamTex,
+                bumpScale: 0.015,
+                roughness: 0.92,
+                metalness: 0.01
+            });
+
+            const foamCavityMat = new THREE.MeshStandardMaterial({
+                color: 0xe3d4be,
+                map: foamTex,
+                bumpMap: foamTex,
+                bumpScale: 0.018,
+                roughness: 0.96,
+                metalness: 0.0
+            });
+
+            // Chamfered Velvety Foam Block fitted snugly inside box walls
+            const bevelSize = 0.045;
+            const foamShape = new THREE.Shape();
+            const fw = (foamW - bevelSize * 2) / 2;
+            const fd = (foamD - bevelSize * 2) / 2;
+            const cornerR = 0.08;
+
+            foamShape.moveTo(-fw + cornerR, -fd);
+            foamShape.lineTo(fw - cornerR, -fd);
+            foamShape.quadraticCurveTo(fw, -fd, fw, -fd + cornerR);
+            foamShape.lineTo(fw, fd - cornerR);
+            foamShape.quadraticCurveTo(fw, fd, fw - cornerR, fd);
+            foamShape.lineTo(-fw + cornerR, fd);
+            foamShape.quadraticCurveTo(-fw, fd, -fw, fd - cornerR);
+            foamShape.lineTo(-fw, -fd + cornerR);
+            foamShape.quadraticCurveTo(-fw, -fd, -fw + cornerR, -fd);
+
+            const foamBlockGeo = new THREE.ExtrudeGeometry(foamShape, {
+                depth: foamH - bevelSize * 2,
+                bevelEnabled: true,
+                bevelSegments: 4,
+                steps: 1,
+                bevelSize: bevelSize,
+                bevelThickness: bevelSize
+            });
+            foamBlockGeo.rotateX(-Math.PI / 2);
+
+            const foamBlockMesh = new THREE.Mesh(foamBlockGeo, foamMat);
+            foamBlockMesh.position.y = foamBottomY + bevelSize;
+            foamBlockMesh.receiveShadow = true;
+            foamBlockMesh.castShadow = true;
+            foamInsertGroup.add(foamBlockMesh);
+
+            // Recessed Cushion Nests under each keepsake so nothing floats in mid-air
+            // Left Nest for Bouquet
+            const bouquetNest = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.42, 0.36, 0.035, 24),
+                foamCavityMat
+            );
+            bouquetNest.scale.set(0.88, 1, 1.32);
+            bouquetNest.position.set(-0.74, FOAM_TOP_Y - 0.012, 0.04);
+            bouquetNest.rotation.y = 0.25;
+            bouquetNest.receiveShadow = true;
+            foamInsertGroup.add(bouquetNest);
+
+            // Center-Left Nest for Polaroid Camera
+            const cameraNest = new THREE.Mesh(
+                new THREE.BoxGeometry(0.98, 0.035, 0.84),
+                foamCavityMat
+            );
+            cameraNest.position.set(-0.02, FOAM_TOP_Y - 0.012, 0.16);
+            cameraNest.rotation.y = -0.14;
+            cameraNest.receiveShadow = true;
+            foamInsertGroup.add(cameraNest);
+
+            // Right Slotted Groove + Back Support Lip for Upright Standing Envelope
+            const envelopeSlotGroove = new THREE.Mesh(
+                new THREE.BoxGeometry(1.16, 0.05, 0.20),
+                foamCavityMat
+            );
+            envelopeSlotGroove.position.set(0.78, FOAM_TOP_Y - 0.016, -0.06);
+            envelopeSlotGroove.rotation.y = -0.22;
+            envelopeSlotGroove.receiveShadow = true;
+            foamInsertGroup.add(envelopeSlotGroove);
+
+            const envelopeBackRest = new THREE.Mesh(
+                new THREE.BoxGeometry(1.12, 0.13, 0.10),
+                foamMat
+            );
+            envelopeBackRest.position.set(0.76, FOAM_TOP_Y + 0.05, -0.19);
+            envelopeBackRest.rotation.y = -0.22;
+            envelopeBackRest.castShadow = true;
+            envelopeBackRest.receiveShadow = true;
+            foamInsertGroup.add(envelopeBackRest);
+
+            // 3D Minimalist Crinkle / Shredded Gold & Cream Paper Strips on the Foam Bed
+            const shredGroup = new THREE.Group();
+            foamInsertGroup.add(shredGroup);
+
+            const shredColors = [0xfcf8f0, 0xead8be, 0xdfc18d, 0xf5ebe0];
+            const shredMats = shredColors.map(c => new THREE.MeshStandardMaterial({
+                color: c,
+                roughness: 0.85,
+                metalness: 0.03,
+                side: THREE.DoubleSide
+            }));
+
+            function createCrinkleStripGeometry() {
+                const pts = [];
+                const segments = 7;
+                const len = 0.24 + Math.random() * 0.20;
+                const amp = 0.016 + Math.random() * 0.014;
+                for (let s = 0; s <= segments; s++) {
+                    const t = s / segments;
+                    const x = (t - 0.5) * len;
+                    const y = (s % 2 === 0 ? 1 : -1) * amp + Math.sin(t * Math.PI) * 0.012;
+                    const z = Math.sin(t * Math.PI * 1.5) * 0.022;
+                    pts.push(new THREE.Vector3(x, y, z));
+                }
+                const curve = new THREE.CatmullRomCurve3(pts);
+                const tubeGeo = new THREE.TubeGeometry(curve, 12, 0.013, 3, false);
+                tubeGeo.scale(1, 0.35, 1.35);
+                return tubeGeo;
+            }
+
+            for (let i = 0; i < 64; i++) {
+                const strip = new THREE.Mesh(
+                    createCrinkleStripGeometry(),
+                    shredMats[i % shredMats.length]
+                );
+
+                let sx = (Math.random() - 0.5) * (foamW - 0.32);
+                let sz = (Math.random() - 0.5) * (foamD - 0.32);
+
+                // Keep camera footprint slightly clearer so camera base rests flush on the foam nest
+                if (Math.abs(sx + 0.02) < 0.38 && Math.abs(sz - 0.16) < 0.32) {
+                    sz += sz >= 0.16 ? 0.36 : -0.36;
+                }
+
+                strip.position.set(sx, FOAM_TOP_Y + 0.012 + Math.random() * 0.016, sz);
+                strip.rotation.set(
+                    (Math.random() - 0.5) * 0.32,
+                    Math.random() * Math.PI * 2,
+                    (Math.random() - 0.5) * 0.32
+                );
+                strip.castShadow = true;
+                strip.receiveShadow = true;
+                shredGroup.add(strip);
+            }
+
+            // Box Outer Walls
+            const frontWall = new THREE.Mesh(new THREE.BoxGeometry(boxW, boxH, wallT), boxMat);
+            frontWall.position.set(0, 0, boxD / 2 - wallT / 2);
+            frontWall.castShadow = true;
+            frontWall.receiveShadow = true;
+            parcelGroup.add(frontWall);
+
+            // Shipping Label Sticker on Front Wall
+            const labelMesh = new THREE.Mesh(
+                new THREE.PlaneGeometry(1.56, 1.04),
+                new THREE.MeshStandardMaterial({ map: createShippingLabelTexture(), roughness: 0.55 })
+            );
+            labelMesh.position.set(0, -0.05, boxD / 2 + 0.004);
+            parcelGroup.add(labelMesh);
+
+            const backWall = new THREE.Mesh(new THREE.BoxGeometry(boxW, boxH, wallT), boxMat);
+            backWall.position.set(0, 0, -boxD / 2 + wallT / 2);
+            backWall.castShadow = true;
+            backWall.receiveShadow = true;
+            parcelGroup.add(backWall);
+
+            const leftWall = new THREE.Mesh(new THREE.BoxGeometry(wallT, boxH, boxD - wallT * 2), boxMat);
+            leftWall.position.set(-boxW / 2 + wallT / 2, 0, 0);
+            leftWall.castShadow = true;
+            leftWall.receiveShadow = true;
+            parcelGroup.add(leftWall);
+
+            const rightWall = new THREE.Mesh(new THREE.BoxGeometry(wallT, boxH, boxD - wallT * 2), boxMat);
+            rightWall.position.set(boxW / 2 - wallT / 2, 0, 0);
+            rightWall.castShadow = true;
+            rightWall.receiveShadow = true;
+            parcelGroup.add(rightWall);
+
+            // 2. Four Hinged Top Flaps
+            const topY = boxH / 2;
+
+            flapLeft = new THREE.Group();
+            flapLeft.position.set(-boxW / 2, topY, 0);
+            const fLeftMesh = new THREE.Mesh(new THREE.BoxGeometry(boxW / 2, 0.05, boxD), [boxMat, boxMat, boxMat, innerBoxMat, boxMat, boxMat]);
+            fLeftMesh.position.set(boxW / 4, 0.025, 0);
+            fLeftMesh.castShadow = true;
+            fLeftMesh.receiveShadow = true;
+            flapLeft.add(fLeftMesh);
+            parcelGroup.add(flapLeft);
+
+            flapRight = new THREE.Group();
+            flapRight.position.set(boxW / 2, topY, 0);
+            const fRightMesh = new THREE.Mesh(new THREE.BoxGeometry(boxW / 2, 0.05, boxD), [boxMat, boxMat, boxMat, innerBoxMat, boxMat, boxMat]);
+            fRightMesh.position.set(-boxW / 4, 0.025, 0);
+            fRightMesh.castShadow = true;
+            fRightMesh.receiveShadow = true;
+            flapRight.add(fRightMesh);
+            parcelGroup.add(flapRight);
+
+            flapFront = new THREE.Group();
+            flapFront.position.set(0, topY, boxD / 2);
+            const fFrontMesh = new THREE.Mesh(new THREE.BoxGeometry(boxW - 0.06, 0.045, boxD * 0.42), innerBoxMat);
+            fFrontMesh.position.set(0, 0.005, -boxD * 0.21);
+            fFrontMesh.castShadow = true;
+            flapFront.add(fFrontMesh);
+            parcelGroup.add(flapFront);
+
+            flapBack = new THREE.Group();
+            flapBack.position.set(0, topY, -boxD / 2);
+            const fBackMesh = new THREE.Mesh(new THREE.BoxGeometry(boxW - 0.06, 0.045, boxD * 0.42), innerBoxMat);
+            fBackMesh.position.set(0, 0.005, boxD * 0.21);
+            fBackMesh.castShadow = true;
+            flapBack.add(fBackMesh);
+            parcelGroup.add(flapBack);
+
+            // 3. Dimensional 3D Packing Tape (Top Seam + Folded Side Tabs + Peeling Curl)
+            const tapeTexture = createPackingTapeTexture();
+            const tapeMat = new THREE.MeshPhysicalMaterial({
+                map: tapeTexture,
+                bumpMap: kraftBump,
+                bumpScale: 0.006,
+                roughness: 0.24,
+                metalness: 0.04,
+                clearcoat: 0.55,
+                clearcoatRoughness: 0.18,
+                transparent: true,
+                opacity: 0.96,
+                side: THREE.DoubleSide
+            });
+
+            tapeMesh = new THREE.Group();
+            tapeMesh.position.set(0, topY + 0.062, 0);
+            tapeMesh.userData = { action: 'tape' };
+
+            const tapeLen = boxW + 0.06;
+            const tapeW = 0.44;
+            const segs = 28;
+
+            const topStripGeo = new THREE.PlaneGeometry(tapeLen, tapeW, segs, 1);
+            topStripGeo.rotateX(-Math.PI / 2);
+            const origPos = topStripGeo.attributes.position.array.slice();
+            topStripGeo.userData = { origPos, tapeLen };
+
+            const topStripMesh = new THREE.Mesh(topStripGeo, tapeMat);
+            topStripMesh.castShadow = true;
+            topStripMesh.receiveShadow = true;
+            topStripMesh.userData = { action: 'tape' };
+            tapeMesh.add(topStripMesh);
+            interactiveTargets.push(topStripMesh);
+
+            const tabDrop = 0.34;
+            const leftTab = new THREE.Mesh(new THREE.BoxGeometry(0.016, tabDrop, tapeW), tapeMat);
+            leftTab.position.set(-boxW / 2 - 0.042, -tabDrop / 2, 0);
+            leftTab.castShadow = true;
+            leftTab.userData = { action: 'tape' };
+            tapeMesh.add(leftTab);
+            interactiveTargets.push(leftTab);
+
+            const rightTab = new THREE.Mesh(new THREE.BoxGeometry(0.016, tabDrop, tapeW), tapeMat);
+            rightTab.position.set(boxW / 2 + 0.042, -tabDrop / 2, 0);
+            rightTab.castShadow = true;
+            rightTab.userData = { action: 'tape' };
+            tapeMesh.add(rightTab);
+            interactiveTargets.push(rightTab);
+
+            tapeMesh.userData.topStripMesh = topStripMesh;
+            tapeMesh.userData.leftTab = leftTab;
+            tapeMesh.userData.rightTab = rightTab;
+            tapeMesh.userData.tapeMat = tapeMat;
+
+            parcelGroup.add(tapeMesh);
+
+            // 4. Three Scaled-Up Realistic 3D Keepsakes Grounded onto the Molded Foam Bed
+            keepsakesGroup = new THREE.Group();
+            keepsakesGroup.position.y = 0;
+
+            // --- KEEPSAKE A: KOREAN MINIMALIST BOTANICAL BOUQUET ---
+            bouquetGroup = buildRealisticBouquet(kraftBump, linenBump, seedBump);
+            bouquetGroup.position.set(0, FOAM_TOP_Y, 0);
+            bouquetGroup.rotation.set(0.14, 0.22, 0.05);
+            bouquetGroup.scale.setScalar(0.01);
+            bouquetGroup.visible = false;
+            registerInteractiveGroup(bouquetGroup, 'bouquet');
+            keepsakesGroup.add(bouquetGroup);
+
+            // --- KEEPSAKE B: REALISTIC VINTAGE-MODERN INSTANT CAMERA ---
+            cameraGroup = buildRealisticPolaroidCamera(leatherBump);
+            cameraGroup.position.set(0, FOAM_TOP_Y, 0);
+            cameraGroup.rotation.set(0.08, -0.22, 0);
+            cameraGroup.scale.setScalar(0.01);
+            cameraGroup.visible = false;
+            registerInteractiveGroup(cameraGroup, 'camera');
+            keepsakesGroup.add(cameraGroup);
+
+            // --- KEEPSAKE C: UPRIGHT STANDING LINEN ENVELOPE WITH WAX SEAL ---
+            envelopeGroup = buildRealisticEnvelope(linenBump);
+            envelopeGroup.position.set(0, FOAM_TOP_Y, 0);
+            envelopeGroup.rotation.set(-0.22, 0.08, 0);
+            envelopeGroup.scale.setScalar(0.01);
+            envelopeGroup.visible = false;
+            registerInteractiveGroup(envelopeGroup, 'letter');
+            keepsakesGroup.add(envelopeGroup);
+
+            parcelGroup.add(keepsakesGroup);
+            scene.add(parcelGroup);
+        }
+
+        function createCurvedPetalGeometry(width, length, cupDepth, curlBack) {
+            const geo = new THREE.PlaneGeometry(width, length, 8, 12);
+            const pos = geo.attributes.position;
+
+            for (let i = 0; i < pos.count; i++) {
+                const x = pos.getX(i);
+                const y = Math.max(0, pos.getY(i) + length / 2);
+                const v = Math.min(1, Math.max(0, y / length));
+                const u = x / (width / 2);
+
+                const widthProfile = Math.sin(Math.pow(v, 0.72) * Math.PI);
+                const shapedX = x * (0.28 + 0.85 * widthProfile);
+
+                const cupZ = (1 - u * u) * Math.sin(v * Math.PI) * cupDepth;
+                const curlZ = -Math.pow(v, 2.2) * curlBack;
+
+                pos.setXYZ(i, shapedX, y, cupZ + curlZ);
+            }
+
+            geo.computeVertexNormals();
+            geo.computeBoundingSphere();
+            return geo;
+        }
+
+        function createVellumSheetGeometry(topW, bottomW, height, arcAngle, pinchY) {
+            const geo = new THREE.PlaneGeometry(1, height, 20, 14);
+            const pos = geo.attributes.position;
+
+            for (let i = 0; i < pos.count; i++) {
+                const u = pos.getX(i) * 2;
+                const y = pos.getY(i);
+                const v = Math.min(1, Math.max(0, (y + height / 2) / height));
+
+                const waistFactor = 1 - 0.58 * Math.exp(-Math.pow((v - pinchY) / 0.22, 2));
+                const currentW = (bottomW + (topW - bottomW) * v) * waistFactor;
+                const radius = Math.max(0.06, currentW / arcAngle);
+                const theta = u * (arcAngle / 2);
+
+                const crinkle = Math.sin(u * 6.5 + v * 3.0) * 0.012 * v;
+
+                const px = Math.sin(theta) * (radius + crinkle);
+                const pz = Math.cos(theta) * (radius + crinkle) - radius * 0.55;
+
+                pos.setXYZ(i, px, y, pz);
+            }
+
+            geo.computeVertexNormals();
+            return geo;
+        }
+
+        function buildRealisticBouquet(kraftBump, linenBump, seedBump) {
+            const group = new THREE.Group();
+            const fSpec = FLOWER_META[parcelState.flower] || FLOWER_META.sunflower;
+
+            // 1. Slender Sage-Green Stems & Delicate Eucalyptus Foliage
+            const stemMat = new THREE.MeshStandardMaterial({
+                color: 0x6B8E6B,
+                roughness: 0.68,
+                metalness: 0.02
+            });
+
+            const eucalyptusMat = new THREE.MeshPhysicalMaterial({
+                color: 0x84A592,
+                roughness: 0.58,
+                clearcoat: 0.08,
+                side: THREE.DoubleSide
+            });
+
+            const stemSpecs = [
+                { tip: [-0.03, 1.06,  0.02], ctrl: [-0.02, 0.52,  0.01], base: [ 0.02, -0.20, -0.01], scale: 1.06 },
+                { tip: [-0.21, 0.92,  0.11], ctrl: [-0.11, 0.46,  0.05], base: [ 0.05, -0.19, -0.03], scale: 0.90 },
+                { tip: [ 0.19, 0.95, -0.06], ctrl: [ 0.09, 0.48, -0.03], base: [-0.04, -0.20,  0.02], scale: 0.94 },
+                { tip: [ 0.04, 0.80,  0.19], ctrl: [ 0.02, 0.40,  0.09], base: [-0.01, -0.18, -0.04], scale: 0.82 }
+            ];
+
+            const eucLeafGeo = new THREE.CircleGeometry(0.068, 16);
+            eucLeafGeo.scale(0.88, 1.12, 1);
+
+            stemSpecs.forEach((s, idx) => {
+                const curve = new THREE.QuadraticBezierCurve3(
+                    new THREE.Vector3(...s.base),
+                    new THREE.Vector3(...s.ctrl),
+                    new THREE.Vector3(...s.tip)
+                );
+                const tubeGeo = new THREE.TubeGeometry(curve, 16, 0.014, 8, false);
+                const stemMesh = new THREE.Mesh(tubeGeo, stemMat);
+                stemMesh.castShadow = true;
+                group.add(stemMesh);
+
+                const leafTValues = idx % 2 === 0 ? [0.58, 0.74, 0.86] : [0.64, 0.82];
+                leafTValues.forEach((t, lIdx) => {
+                    const pt = curve.getPoint(t);
+                    const side = (lIdx + idx) % 2 === 0 ? 1 : -1;
+                    const leaf = new THREE.Mesh(eucLeafGeo, eucalyptusMat);
+                    leaf.position.set(pt.x + side * 0.045, pt.y, pt.z + 0.02);
+                    leaf.rotation.set(0.45, side * 0.55, -side * 0.65);
+                    leaf.castShadow = true;
+                    group.add(leaf);
+                });
+            });
+
+            // 2. Airy Double-Layered Translucent Matte Vellum Wrap
+            const outerVellumMat = new THREE.MeshPhysicalMaterial({
+                color: 0xFAF7F2,
+                bumpMap: linenBump,
+                bumpScale: 0.005,
+                roughness: 0.68,
+                metalness: 0.0,
+                transparent: true,
+                opacity: 0.76,
+                clearcoat: 0.08,
+                side: THREE.DoubleSide,
+                depthWrite: false
+            });
+
+            const innerTissueMat = new THREE.MeshPhysicalMaterial({
+                color: 0xF3EDE2,
+                bumpMap: kraftBump,
+                bumpScale: 0.004,
+                roughness: 0.78,
+                transparent: true,
+                opacity: 0.68,
+                side: THREE.DoubleSide,
+                depthWrite: false
+            });
+
+            const backSheet = new THREE.Mesh(
+                createVellumSheetGeometry(0.92, 0.42, 1.12, Math.PI * 1.15, 0.30),
+                outerVellumMat
+            );
+            backSheet.position.set(0, 0.44, -0.04);
+            backSheet.rotation.set(-0.08, 0, 0.04);
+            group.add(backSheet);
+
+            const innerSheet = new THREE.Mesh(
+                createVellumSheetGeometry(0.82, 0.38, 1.02, Math.PI * 1.25, 0.32),
+                innerTissueMat
+            );
+            innerSheet.position.set(-0.02, 0.41, -0.01);
+            innerSheet.rotation.set(-0.05, 0.38, -0.05);
+            group.add(innerSheet);
+
+            const frontSheet = new THREE.Mesh(
+                createVellumSheetGeometry(0.76, 0.36, 0.78, Math.PI * 1.1, 0.42),
+                outerVellumMat
+            );
+            frontSheet.position.set(0.01, 0.28, 0.05);
+            frontSheet.rotation.set(0.14, Math.PI - 0.12, 0);
+            group.add(frontSheet);
+
+            // 3. Delicate Linen Twine Tie at the Waist
+            const twineMat = new THREE.MeshStandardMaterial({
+                color: 0xC8B69E,
+                bumpMap: linenBump,
+                bumpScale: 0.01,
+                roughness: 0.85
+            });
+
+            const tieBand = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.012, 10, 28), twineMat);
+            tieBand.rotation.x = Math.PI / 2 + 0.06;
+            tieBand.position.set(0, 0.26, 0.01);
+            group.add(tieBand);
+
+            [-1, 1].forEach(side => {
+                const loop = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.009, 8, 20), twineMat);
+                loop.position.set(side * 0.052, 0.26, 0.145);
+                loop.rotation.set(0.2, side * 0.35, side * 0.28);
+                group.add(loop);
+
+                const tailCurve = new THREE.QuadraticBezierCurve3(
+                    new THREE.Vector3(0, 0.25, 0.145),
+                    new THREE.Vector3(side * 0.04, 0.16, 0.16),
+                    new THREE.Vector3(side * 0.07, 0.06, 0.15)
+                );
+                const tail = new THREE.Mesh(new THREE.TubeGeometry(tailCurve, 10, 0.007, 6, false), twineMat);
+                group.add(tail);
+            });
+
+            // 4. Sculpted Botanical Blooms
+            const outerPetalMat = new THREE.MeshPhysicalMaterial({
+                color: fSpec.petalColor,
+                roughness: 0.56,
+                metalness: 0.0,
+                clearcoat: 0.06,
+                clearcoatRoughness: 0.45,
+                transparent: true,
+                opacity: 0.96,
+                side: THREE.DoubleSide
+            });
+
+            const innerPetalMat = new THREE.MeshPhysicalMaterial({
+                color: fSpec.innerColor,
+                roughness: 0.62,
+                metalness: 0.0,
+                clearcoat: 0.04,
+                side: THREE.DoubleSide
+            });
+
+            const centerDiscMat = new THREE.MeshStandardMaterial({
+                color: fSpec.centerColor,
+                bumpMap: seedBump,
+                bumpScale: 0.016,
+                roughness: 0.88
+            });
+
+            stemSpecs.forEach((s) => {
+                const blossom = new THREE.Group();
+                blossom.position.set(...s.tip);
+                blossom.scale.setScalar(s.scale);
+                blossom.lookAt(s.tip[0] * 1.8, s.tip[1] + 1.25, s.tip[2] * 1.8 + 0.45);
+
+                if (parcelState.flower === 'lavender') {
+                    const spikeStem = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.009, 0.28, 8), stemMat);
+                    spikeStem.position.y = 0.08;
+                    blossom.add(spikeStem);
+
+                    const floretGeo = createCurvedPetalGeometry(0.036, 0.055, 0.014, 0.01);
+                    for (let tier = 0; tier < 7; tier++) {
+                        const ty = -0.02 + tier * 0.036;
+                        const tierScale = 1 - tier * 0.08;
+                        const floretsInTier = tier < 5 ? 3 : 2;
+                        for (let f = 0; f < floretsInTier; f++) {
+                            const ang = (f / floretsInTier) * Math.PI * 2 + tier * 1.1;
+                            const floret = new THREE.Mesh(
+                                floretGeo,
+                                tier % 2 === 0 ? outerPetalMat : innerPetalMat
+                            );
+                            floret.scale.setScalar(tierScale);
+                            floret.position.set(Math.cos(ang) * 0.014, ty, Math.sin(ang) * 0.014);
+                            floret.rotation.y = -ang + Math.PI / 2;
+                            floret.rotation.x = 0.55;
+                            blossom.add(floret);
+                        }
+                    }
+                } else if (parcelState.flower === 'sunflower') {
+                    const outerRayGeo = createCurvedPetalGeometry(0.058, 0.175, 0.014, 0.024);
+                    const innerRayGeo = createCurvedPetalGeometry(0.048, 0.145, 0.012, 0.016);
+
+                    for (let p = 0; p < 16; p++) {
+                        const ang = (p / 16) * Math.PI * 2;
+                        const ray = new THREE.Mesh(outerRayGeo, outerPetalMat);
+                        ray.position.set(Math.cos(ang) * 0.068, 0.01, Math.sin(ang) * 0.068);
+                        ray.rotation.y = -ang + Math.PI / 2;
+                        ray.rotation.x = Math.PI / 2 - 0.12;
+                        blossom.add(ray);
+                    }
+
+                    for (let p = 0; p < 12; p++) {
+                        const ang = (p / 12) * Math.PI * 2 + 0.25;
+                        const ray = new THREE.Mesh(innerRayGeo, innerPetalMat);
+                        ray.position.set(Math.cos(ang) * 0.058, 0.022, Math.sin(ang) * 0.058);
+                        ray.rotation.y = -ang + Math.PI / 2;
+                        ray.rotation.x = Math.PI / 2 - 0.26;
+                        blossom.add(ray);
+                    }
+
+                    const disc = new THREE.Mesh(new THREE.SphereGeometry(0.078, 18, 12), centerDiscMat);
+                    disc.scale.set(1, 0.36, 1);
+                    disc.position.y = 0.024;
+                    blossom.add(disc);
+                } else if (parcelState.flower === 'tulip') {
+                    const innerCupGeo = createCurvedPetalGeometry(0.115, 0.21, 0.036, -0.018);
+                    const outerCupGeo = createCurvedPetalGeometry(0.125, 0.20, 0.038, -0.012);
+
+                    for (let p = 0; p < 3; p++) {
+                        const ang = (p / 3) * Math.PI * 2;
+                        const inPetal = new THREE.Mesh(innerCupGeo, innerPetalMat);
+                        inPetal.position.set(Math.cos(ang) * 0.026, 0, Math.sin(ang) * 0.026);
+                        inPetal.rotation.y = -ang + Math.PI / 2;
+                        inPetal.rotation.x = 0.16;
+                        blossom.add(inPetal);
+                    }
+
+                    for (let p = 0; p < 3; p++) {
+                        const ang = (p / 3) * Math.PI * 2 + Math.PI / 3;
+                        const outPetal = new THREE.Mesh(outerCupGeo, outerPetalMat);
+                        outPetal.position.set(Math.cos(ang) * 0.036, -0.005, Math.sin(ang) * 0.036);
+                        outPetal.rotation.y = -ang + Math.PI / 2;
+                        outPetal.rotation.x = 0.24;
+                        blossom.add(outPetal);
+                    }
+                } else {
+                    const rings = [
+                        { count: 3, radius: 0.018, w: 0.075, h: 0.115, tilt: 0.14, curl: -0.005, mat: centerDiscMat },
+                        { count: 5, radius: 0.034, w: 0.105, h: 0.145, tilt: 0.34, curl: 0.012,  mat: innerPetalMat },
+                        { count: 6, radius: 0.052, w: 0.135, h: 0.165, tilt: 0.62, curl: 0.026,  mat: outerPetalMat }
+                    ];
+
+                    rings.forEach((r, rIdx) => {
+                        const rGeo = createCurvedPetalGeometry(r.w, r.h, 0.028, r.curl);
+                        for (let p = 0; p < r.count; p++) {
+                            const ang = (p / r.count) * Math.PI * 2 + rIdx * 0.65;
+                            const petal = new THREE.Mesh(rGeo, r.mat);
+                            petal.position.set(Math.cos(ang) * r.radius, rIdx * 0.006, Math.sin(ang) * r.radius);
+                            petal.rotation.y = -ang + Math.PI / 2;
+                            petal.rotation.x = r.tilt;
+                            blossom.add(petal);
+                        }
+                    });
+                }
+
+                group.add(blossom);
+            });
+
+            return group;
+        }
+
+        function buildRealisticPolaroidCamera(leatherBump) {
+            const cam = new THREE.Group();
+
+            const creamPlasticMat = new THREE.MeshPhysicalMaterial({
+                color: 0xFAF6EE,
+                roughness: 0.28,
+                clearcoat: 0.35,
+                clearcoatRoughness: 0.2
+            });
+
+            const leatherBodyMat = new THREE.MeshStandardMaterial({
+                color: 0x262322,
+                bumpMap: leatherBump,
+                bumpScale: 0.018,
+                roughness: 0.72
+            });
+
+            const chromeMat = new THREE.MeshStandardMaterial({
+                color: 0xD6D3D1,
+                metalness: 0.85,
+                roughness: 0.22
+            });
+
+            // Lower Leatherette Base (sits flush at y = 0)
+            const lowerBase = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.34, 0.74), leatherBodyMat);
+            lowerBase.position.y = 0.17;
+            lowerBase.castShadow = true;
+            cam.add(lowerBase);
+
+            // Upper Cream Housing
+            const upperHousing = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.38, 0.68), creamPlasticMat);
+            upperHousing.position.set(0, 0.5, -0.02);
+            upperHousing.castShadow = true;
+            cam.add(upperHousing);
+
+            // Signature Rainbow Stripe
+            const stripeMesh = new THREE.Mesh(
+                new THREE.PlaneGeometry(0.14, 0.34),
+                new THREE.MeshBasicMaterial({ map: createPolaroidRainbowTexture() })
+            );
+            stripeMesh.position.set(0, 0.5, 0.323);
+            cam.add(stripeMesh);
+
+            // Multi-Element Coated Glass Lens Barrel
+            const outerBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.23, 0.18, 28), leatherBodyMat);
+            outerBarrel.rotation.x = Math.PI / 2;
+            outerBarrel.position.set(0, 0.46, 0.38);
+            outerBarrel.castShadow = true;
+            cam.add(outerBarrel);
+
+            const chromeRing = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.018, 12, 28), chromeMat);
+            chromeRing.position.set(0, 0.46, 0.47);
+            cam.add(chromeRing);
+
+            const glassLens = new THREE.Mesh(
+                new THREE.SphereGeometry(0.15, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.42),
+                new THREE.MeshPhysicalMaterial({
+                    color: 0x1E1B4B,
+                    roughness: 0.06,
+                    metalness: 0.15,
+                    clearcoat: 1.0,
+                    clearcoatRoughness: 0.04
+                })
+            );
+            glassLens.rotation.x = Math.PI / 2;
+            glassLens.position.set(0, 0.46, 0.38);
+            cam.add(glassLens);
+
+            // Viewfinder & Flash Unit
+            const viewfinder = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.14, 0.16), leatherBodyMat);
+            viewfinder.position.set(-0.27, 0.62, 0.28);
+            cam.add(viewfinder);
+
+            const flashHousing = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 0.14), chromeMat);
+            flashHousing.position.set(0.26, 0.62, 0.28);
+            cam.add(flashHousing);
+
+            // Glossy Red Shutter Button
+            const shutterBtn = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.065, 0.07, 0.06, 20),
+                new THREE.MeshPhysicalMaterial({ color: 0xDC2626, roughness: 0.2, clearcoat: 0.7 })
+            );
+            shutterBtn.rotation.x = Math.PI / 2;
+            shutterBtn.position.set(0.29, 0.36, 0.35);
+            cam.add(shutterBtn);
+
+            // Ejecting Polaroid Film Sheet
+            const filmSlot = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.03, 0.08), leatherBodyMat);
+            filmSlot.position.set(0, 0.16, 0.37);
+            cam.add(filmSlot);
+
+            const filmSheet = new THREE.Mesh(
+                new THREE.BoxGeometry(0.48, 0.012, 0.34),
+                new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.35 })
+            );
+            filmSheet.position.set(0, 0.16, 0.52);
+            filmSheet.rotation.x = 0.08;
+            cam.add(filmSheet);
+
+            return cam;
+        }
+
+        // Upright Standing Cotton Linen Envelope with Triangular Gold-Trimmed Flap & Crimson Wax Seal
+        function buildRealisticEnvelope(linenBump) {
+            const env = new THREE.Group();
+
+            // Built around bottom resting edge (y = 0) so standing upright tilt pivots cleanly in the foam groove
+            const envW = 0.94;
+            const envH = 0.64;
+            const envT = 0.032;
+            const centerY = envH / 2;
+
+            const paperMat = new THREE.MeshStandardMaterial({
+                color: 0xFAF4E8,
+                bumpMap: linenBump,
+                bumpScale: 0.012,
+                roughness: 0.82
+            });
+
+            // Main Envelope Body
+            const body = new THREE.Mesh(new THREE.BoxGeometry(envW, envH, envT), paperMat);
+            body.position.set(0, centerY, 0);
+            body.castShadow = true;
+            body.receiveShadow = true;
+            env.add(body);
+
+            // Inner Gold Foil Card Edge Peek
+            const innerCard = new THREE.Mesh(
+                new THREE.BoxGeometry(envW - 0.04, envH - 0.03, envT + 0.006),
+                new THREE.MeshStandardMaterial({ color: 0xDFB970, metalness: 0.6, roughness: 0.28 })
+            );
+            innerCard.position.set(0, centerY + 0.012, 0);
+            env.add(innerCard);
+
+            // Triangular Top Flap folded down across front (+Z) face
+            const flapShape = new THREE.Shape();
+            flapShape.moveTo(-envW / 2, 0);
+            flapShape.lineTo(envW / 2, 0);
+            flapShape.lineTo(0, -envH * 0.54);
+            flapShape.closePath();
+
+            const flapGeo = new THREE.ExtrudeGeometry(flapShape, {
+                depth: 0.01,
+                bevelEnabled: true,
+                bevelSegments: 2,
+                steps: 1,
+                bevelSize: 0.003,
+                bevelThickness: 0.003
+            });
+            const flapMesh = new THREE.Mesh(flapGeo, paperMat);
+            flapMesh.position.set(0, envH, envT / 2 + 0.002);
+            flapMesh.castShadow = true;
+            env.add(flapMesh);
+
+            // Sculpted Crimson Wax Seal Stamp at Flap Tip
+            const waxMat = new THREE.MeshPhysicalMaterial({
+                color: 0x9F1239,
+                roughness: 0.26,
+                clearcoat: 0.65,
+                clearcoatRoughness: 0.18
+            });
+
+            const waxGroup = new THREE.Group();
+            const waxRim = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.125, 0.022, 24), waxMat);
+            waxRim.rotation.x = Math.PI / 2;
+            waxGroup.add(waxRim);
+
+            const waxInner = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.028, 20), waxMat);
+            waxInner.rotation.x = Math.PI / 2;
+            waxGroup.add(waxInner);
+
+            const goldEmblem = new THREE.Mesh(
+                new THREE.OctahedronGeometry(0.04, 0),
+                new THREE.MeshStandardMaterial({ color: 0xFCD34D, metalness: 0.75, roughness: 0.25 })
+            );
+            goldEmblem.scale.set(1, 1, 0.3);
+            goldEmblem.position.z = 0.014;
+            waxGroup.add(goldEmblem);
+
+            waxGroup.position.set(0, envH - envH * 0.52, envT / 2 + 0.018);
+            env.add(waxGroup);
+
+            return env;
+        }
+
+        /* =====================================================================
+           7. 3D POINTER INTERACTIONS (360° ROTATE, ZOOM, RAYCAST CLICK)
+           ===================================================================== */
+        function bindStagePointerEvents(domEl) {
+            const raycaster = new THREE.Raycaster();
+            const pointerNDC = new THREE.Vector2();
+
+            domEl.addEventListener('pointerdown', (e) => {
+                isDragging = true;
+                dragMoved = false;
+                prevPointer = { x: e.clientX, y: e.clientY };
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                const dx = e.clientX - prevPointer.x;
+                const dy = e.clientY - prevPointer.y;
+                if (Math.hypot(dx, dy) > 5) dragMoved = true;
+
+                targetRotY += dx * 0.0085;
+                targetRotX = Math.max(-0.15, Math.min(1.08, targetRotX + dy * 0.0065));
+                prevPointer = { x: e.clientX, y: e.clientY };
+            });
+
+            window.addEventListener('pointerup', (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+
+                if (!dragMoved) {
+                    const rect = domEl.getBoundingClientRect();
+                    pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                    pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+                    raycaster.setFromCamera(pointerNDC, camera);
+                    const hits = raycaster.intersectObjects(interactiveTargets, false);
+
+                    if (hits.length > 0) {
+                        const action = hits[0].object.userData.action;
+                        if (action === 'tape' && boxStage === 'closed') {
+                            triggerUnboxSequence();
+                        } else if (boxStage === 'opened') {
+                            if (action === 'bouquet' && bouquetGroup.visible) {
+                                inspectKeepsake('bouquet');
+                            } else if (action === 'camera' && cameraGroup.visible) {
+                                inspectKeepsake('camera');
+                            } else if (action === 'letter' && envelopeGroup.visible) {
+                                inspectKeepsake('letter');
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Smooth Mouse Wheel Zoom
+            domEl.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                targetZoom = Math.max(2.9, Math.min(7.8, targetZoom + e.deltaY * 0.004));
+            }, { passive: false });
+
+            // Mobile Two-Finger Pinch-to-Zoom
+            domEl.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 2) {
+                    isDragging = false;
+                    initialPinchDist = Math.hypot(
+                        e.touches[0].clientX - e.touches[1].clientX,
+                        e.touches[0].clientY - e.touches[1].clientY
+                    );
+                }
+            }, { passive: true });
+
+            domEl.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 2 && initialPinchDist > 0) {
+                    const dist = Math.hypot(
+                        e.touches[0].clientX - e.touches[1].clientX,
+                        e.touches[0].clientY - e.touches[1].clientY
+                    );
+                    const delta = initialPinchDist - dist;
+                    targetZoom = Math.max(2.9, Math.min(7.8, targetZoom + delta * 0.012));
+                    initialPinchDist = dist;
+                }
+            }, { passive: true });
+
+            domEl.addEventListener('touchend', () => {
+                initialPinchDist = 0;
+            });
+        }
+
+        function triggerUnboxSequence() {
+            if (boxStage !== 'closed') return;
+            boxStage = 'opening';
+            document.getElementById('unboxActionBtn').classList.add('hidden');
+            document.getElementById('stageHintPill').innerHTML = '<span>✨ กำลังลอกเทปและเปิดกล่องพัสดุ...</span>';
+
+            playTapePeelSound();
+            if (!isAudioEnabled) {
+                enableAudioAndMusic();
+            }
+        }
+
+        // Sequential 1-by-1 Reveal: Active item rises into center spotlight, settled items rest firmly on the foam bed
+        function setRevealStep(step) {
+            revealStep = step;
+            const stepBar = document.getElementById('sequentialStepBar');
+            const dock = document.getElementById('keepsakeDock');
+            const hintPill = document.getElementById('stageHintPill');
+
+            if (step === 1) {
+                bouquetGroup.visible = true;
+                itemTargets.bouquet.pos.set(0, FOAM_TOP_Y + 0.56, 0.05);
+                itemTargets.bouquet.scale = 1.48;
+                itemTargets.bouquet.rotX = 0.14;
+                itemTargets.bouquet.rotY = 0.22;
+                itemTargets.bouquet.rotZ = 0.05;
+
+                stepBar.classList.remove('hidden');
+                dock.classList.add('hidden');
+                document.getElementById('currentStepEmoji').textContent = '💐';
+                document.getElementById('currentStepLabel').textContent = 'เปิดดูช่อดอกไม้ (1/3)';
+                document.getElementById('advanceStepBtn').textContent = 'หยิบชิ้นถัดไป ➔';
+                hintPill.innerHTML = '<span>💐 ชิ้นที่ 1/3: แตะที่ช่อดอกไม้เพื่ออ่านความหมาย หรือกดหยิบชิ้นถัดไป</span>';
+            } else if (step === 2) {
+                // Bouquet settles down onto the left foam nest; Camera rises into center spotlight
+                bouquetGroup.visible = true;
+                cameraGroup.visible = true;
+
+                itemTargets.bouquet.pos.copy(restingTransforms.bouquet.pos);
+                itemTargets.bouquet.scale = restingTransforms.bouquet.scale;
+                itemTargets.bouquet.rotX = restingTransforms.bouquet.rotX;
+                itemTargets.bouquet.rotY = restingTransforms.bouquet.rotY;
+                itemTargets.bouquet.rotZ = restingTransforms.bouquet.rotZ;
+
+                itemTargets.camera.pos.set(0.08, FOAM_TOP_Y + 0.48, 0.12);
+                itemTargets.camera.scale = 1.48;
+                itemTargets.camera.rotX = 0.08;
+                itemTargets.camera.rotY = -0.18;
+                itemTargets.camera.rotZ = 0.0;
+
+                stepBar.classList.remove('hidden');
+                dock.classList.add('hidden');
+                document.getElementById('currentStepEmoji').textContent = '📸';
+                document.getElementById('currentStepLabel').textContent = 'กดถ่ายโพลารอยด์ (2/3)';
+                document.getElementById('advanceStepBtn').textContent = 'หยิบชิ้นสุดท้าย ➔';
+                hintPill.innerHTML = '<span>📸 ชิ้นที่ 2/3: แตะที่กล้องโพลารอยด์เพื่อถ่ายและล้างภาพความทรงจำ</span>';
+            } else if (step >= 3) {
+                // Bouquet & Camera rest in their foam nests; Upright Envelope rises into spotlight
+                bouquetGroup.visible = true;
+                cameraGroup.visible = true;
+                envelopeGroup.visible = true;
+
+                itemTargets.bouquet.pos.copy(restingTransforms.bouquet.pos);
+                itemTargets.bouquet.scale = restingTransforms.bouquet.scale;
+                itemTargets.bouquet.rotX = restingTransforms.bouquet.rotX;
+                itemTargets.bouquet.rotY = restingTransforms.bouquet.rotY;
+                itemTargets.bouquet.rotZ = restingTransforms.bouquet.rotZ;
+
+                itemTargets.camera.pos.copy(restingTransforms.camera.pos);
+                itemTargets.camera.scale = restingTransforms.camera.scale;
+                itemTargets.camera.rotX = restingTransforms.camera.rotX;
+                itemTargets.camera.rotY = restingTransforms.camera.rotY;
+                itemTargets.camera.rotZ = restingTransforms.camera.rotZ;
+
+                itemTargets.envelope.pos.set(0.76, FOAM_TOP_Y + 0.34, -0.02);
+                itemTargets.envelope.scale = 1.45;
+                itemTargets.envelope.rotX = -0.14;
+                itemTargets.envelope.rotY = -0.22;
+                itemTargets.envelope.rotZ = 0.01;
+
+                stepBar.classList.add('hidden');
+                dock.classList.remove('hidden');
+                hintPill.innerHTML = '<span>💌 ชิ้นที่ 3/3: พบของขวัญครบทั้ง 3 ชิ้นแล้ว! แตะเลือกดูชิ้นไหนก็ได้</span>';
+            }
+        }
+
+        function inspectCurrentRevealedItem() {
+            if (revealStep === 1) inspectKeepsake('bouquet');
+            else if (revealStep === 2) inspectKeepsake('camera');
+            else if (revealStep >= 3) inspectKeepsake('letter');
+        }
+
+        function advanceRevealStage() {
+            if (revealStep < 3) {
+                playBoxOpenChime();
+                setRevealStep(revealStep + 1);
+            }
+        }
+
+        function reset3DBox() {
+            boxStage = 'closed';
+            tapeProgress = 0;
+            flapProgress = 0;
+            revealStep = 0;
+            activeModalItem = null;
+            targetZoom = 5.4;
+
+            if (flapLeft) flapLeft.rotation.z = 0;
+            if (flapRight) flapRight.rotation.z = 0;
+            if (flapFront) flapFront.rotation.x = 0;
+            if (flapBack) flapBack.rotation.x = 0;
+
+            [bouquetGroup, cameraGroup, envelopeGroup].forEach(g => {
+                if (g) {
+                    g.visible = false;
+                    g.scale.setScalar(0.01);
+                    g.position.set(0, FOAM_TOP_Y, 0);
+                }
+            });
+
+            itemTargets.bouquet.pos.set(0, FOAM_TOP_Y, 0);
+            itemTargets.bouquet.scale = 0.01;
+            itemTargets.camera.pos.set(0, FOAM_TOP_Y, 0);
+            itemTargets.camera.scale = 0.01;
+            itemTargets.envelope.pos.set(0, FOAM_TOP_Y, 0);
+            itemTargets.envelope.scale = 0.01;
+
+            if (tapeMesh) {
+                tapeMesh.visible = true;
+                tapeMesh.position.set(0, 0.987, 0);
+                tapeMesh.rotation.set(0, 0, 0);
+                updateTapePeelMesh(0);
+            }
+
+            document.getElementById('unboxActionBtn').classList.remove('hidden');
+            document.getElementById('sequentialStepBar').classList.add('hidden');
+            document.getElementById('keepsakeDock').classList.add('hidden');
+            document.getElementById('resealBoxBtn').classList.add('hidden');
+            document.getElementById('stageHintPill').innerHTML =
+                '<span>✨ ลากเพื่อหมุนดูกล่อง 360° • ซูมเข้า-ออกได้ • แตะที่เทปเพื่อแกะกล่อง</span>';
+        }
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            const time = performance.now() * 0.001;
+
+            if (parcelGroup) {
+                currentRotY += (targetRotY - currentRotY) * 0.1;
+                currentRotX += (targetRotX - currentRotX) * 0.1;
+                currentZoom += (targetZoom - currentZoom) * 0.12;
+
+                parcelGroup.rotation.y = currentRotY;
+                parcelGroup.rotation.x = currentRotX;
+                camera.position.z = currentZoom;
+
+                if (boxStage === 'closed') {
+                    parcelGroup.position.y = Math.sin(time * 2) * 0.035;
+                } else {
+                    parcelGroup.position.y += (0 - parcelGroup.position.y) * 0.1;
+                }
+            }
+
+            if (boxStage === 'opening' || boxStage === 'opened') {
+                if (tapeProgress < 1) {
+                    tapeProgress = Math.min(1, tapeProgress + 0.034);
+                    updateTapePeelMesh(tapeProgress);
+                    if (tapeProgress >= 1) tapeMesh.visible = false;
+                }
+
+                if (tapeProgress > 0.35 && flapProgress < 1) {
+                    flapProgress = Math.min(1, flapProgress + 0.032);
+                    const ease = 1 - Math.pow(1 - flapProgress, 3);
+
+                    flapLeft.rotation.z = ease * 2.15;
+                    flapRight.rotation.z = -ease * 2.15;
+                    flapFront.rotation.x = ease * 2.05;
+                    flapBack.rotation.x = -ease * 2.05;
+
+                    if (flapProgress >= 1 && boxStage !== 'opened') {
+                        boxStage = 'opened';
+                        playBoxOpenChime();
+                        document.getElementById('resealBoxBtn').classList.remove('hidden');
+                        setRevealStep(1);
+                    }
+                }
+            }
+
+            if (boxStage === 'opened' && keepsakesGroup) {
+                const entries = [
+                    { mesh: bouquetGroup,  target: itemTargets.bouquet,  isSpotlight: revealStep === 1, phase: 0 },
+                    { mesh: cameraGroup,   target: itemTargets.camera,   isSpotlight: revealStep === 2, phase: 1.4 },
+                    { mesh: envelopeGroup, target: itemTargets.envelope, isSpotlight: revealStep === 3, phase: 2.8 }
+                ];
+
+                entries.forEach(({ mesh, target, isSpotlight, phase }) => {
+                    if (!mesh || !mesh.visible) return;
+                    mesh.position.x += (target.pos.x - mesh.position.x) * 0.1;
+                    mesh.position.z += (target.pos.z - mesh.position.z) * 0.1;
+
+                    // Active spotlight item hovers gently; settled items stay firmly grounded on the foam cushion bed
+                    const hoverOffset = isSpotlight ? Math.sin(time * 2.3 + phase) * 0.024 : 0;
+                    const desiredY = target.pos.y + hoverOffset;
+                    mesh.position.y += (desiredY - mesh.position.y) * 0.1;
+
+                    const nextScale = mesh.scale.x + (target.scale - mesh.scale.x) * 0.12;
+                    mesh.scale.setScalar(nextScale);
+
+                    mesh.rotation.x += (target.rotX - mesh.rotation.x) * 0.1;
+                    mesh.rotation.y += (target.rotY - mesh.rotation.y) * 0.1;
+                    mesh.rotation.z += (target.rotZ - mesh.rotation.z) * 0.1;
+                });
+            }
+
+            if (renderer && scene && camera) {
+                renderer.render(scene, camera);
+            }
+        }
+
+        /* =====================================================================
+           8. KEEPSAKE INSPECTION MODALS
+           ===================================================================== */
+        let developTimer;
+
+        function inspectKeepsake(type) {
+            activeModalItem = type;
+            const overlay = document.getElementById('keepsakeModalOverlay');
+            const mBouquet = document.getElementById('modalBouquet');
+            const mPolaroid = document.getElementById('modalPolaroid');
+            const mLetter = document.getElementById('modalLetter');
+
+            mBouquet.classList.add('hidden');
+            mPolaroid.classList.add('hidden');
+            mLetter.classList.add('hidden');
+            overlay.classList.remove('hidden');
+
+            if (type === 'bouquet') {
+                const f = FLOWER_META[parcelState.flower] || FLOWER_META.sunflower;
+                document.getElementById('modalFlowerEmoji').textContent = f.emoji;
+                document.getElementById('modalFlowerTitle').textContent = f.name;
+                document.getElementById('modalFlowerMeaning').textContent = f.meaning;
+                document.getElementById('modalFlowerTo').textContent = parcelState.to || 'คุณ';
+                mBouquet.classList.remove('hidden');
+                playPaperRustleSound();
+            } else if (type === 'camera') {
+                document.getElementById('modalPolaroidImg').src = parcelState.photoDataUrl;
+                document.getElementById('modalPolaroidCaption').textContent = parcelState.caption;
+                mPolaroid.classList.remove('hidden');
+                retakePolaroidFlash();
+            } else if (type === 'letter') {
+                const occ = OCCASION_META[parcelState.occasion] || OCCASION_META.newyear;
+                document.getElementById('modalLetterOccasion').textContent = occ.label;
+                document.getElementById('modalLetterTo').textContent = parcelState.to || 'คนพิเศษ';
+                document.getElementById('modalLetterBody').textContent = parcelState.message;
+                document.getElementById('modalLetterFrom').textContent = parcelState.from || 'ผู้ที่ปรารถนาดี';
+                mLetter.classList.remove('hidden');
+                playPaperRustleSound();
+
+                // Settle upright envelope back into its slotted foam groove when letter is read
+                if (revealStep === 3) {
+                    itemTargets.envelope.pos.copy(restingTransforms.envelope.pos);
+                    itemTargets.envelope.scale = restingTransforms.envelope.scale;
+                    itemTargets.envelope.rotX = restingTransforms.envelope.rotX;
+                    itemTargets.envelope.rotY = restingTransforms.envelope.rotY;
+                    itemTargets.envelope.rotZ = restingTransforms.envelope.rotZ;
+                }
+            }
+        }
+
+        function retakePolaroidFlash() {
+            playCameraShutterSound();
+
+            const flash = document.getElementById('flashOverlay');
+            flash.classList.remove('animate-flash');
+            void flash.offsetWidth;
+            flash.classList.add('animate-flash');
+
+            const img = document.getElementById('modalPolaroidImg');
+            const badge = document.getElementById('developingStatusBadge');
+            img.classList.remove('polaroid-developed');
+            img.classList.add('polaroid-developing');
+            badge.textContent = 'กำลังล้างฟิล์ม...';
+
+            clearTimeout(developTimer);
+            developTimer = setTimeout(() => {
+                img.classList.remove('polaroid-developing');
+                img.classList.add('polaroid-developed');
+                badge.textContent = '✨ ล้างภาพเสร็จสมบูรณ์';
+            }, 350);
+        }
+
+        function closeKeepsakeModal(e) {
+            if (e && e.target !== e.currentTarget) return;
+            document.getElementById('keepsakeModalOverlay').classList.add('hidden');
+
+            if (activeModalItem === 'bouquet' && revealStep === 1) {
+                setTimeout(() => advanceRevealStage(), 260);
+            } else if (activeModalItem === 'camera' && revealStep === 2) {
+                setTimeout(() => advanceRevealStage(), 260);
+            }
+            activeModalItem = null;
+        }
+
+        /* =====================================================================
+           9. TOAST HELPER
+           ===================================================================== */
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('-translate-y-28', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('-translate-y-28', 'opacity-0');
+            }, 3200);
+        }
+
+        /* =====================================================================
+           10. WEB AUDIO API - AMBIENT MUSIC BOX ('AULD LANG SYNE') & SFX
+           ===================================================================== */
+        let audioCtx = null;
+        let isAudioEnabled = false;
+        let musicLoopTimer = null;
+        let melodyStep = 0;
+
+        const NOTES = {
+            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+            C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00
+        };
+
+        // Classic New Year's Melody: "Auld Lang Syne" [freq, beats]
+        const newYearAuldLangSyne = [
+            [NOTES.C4, 1],
+            [NOTES.F4, 1.5], [NOTES.F4, 0.5], [NOTES.F4, 1], [NOTES.A4, 1],
+            [NOTES.G4, 1.5], [NOTES.F4, 0.5], [NOTES.G4, 1], [NOTES.A4, 1],
+            [NOTES.F4, 1.5], [NOTES.F4, 0.5], [NOTES.A4, 1], [NOTES.C5, 1],
+            [NOTES.D5, 2.5], [NOTES.D5, 1],
+            [NOTES.C5, 1.5], [NOTES.A4, 0.5], [NOTES.A4, 1], [NOTES.F4, 1],
+            [NOTES.G4, 1.5], [NOTES.F4, 0.5], [NOTES.G4, 1], [NOTES.A4, 1],
+            [NOTES.F4, 1.5], [NOTES.D4, 0.5], [NOTES.D4, 1], [NOTES.C4, 1],
+            [NOTES.F4, 2.5]
+        ];
+
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new Ctx();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function enableAudioAndMusic() {
+            try {
+                ensureAudioContext();
+                isAudioEnabled = true;
+                updateAudioToggleUI();
+                clearTimeout(musicLoopTimer);
+                scheduleMusicBoxStep();
+            } catch (e) {}
+        }
+
+        function stopAmbientMusicBox() {
+            isAudioEnabled = false;
+            clearTimeout(musicLoopTimer);
+            updateAudioToggleUI();
+        }
+
+        function toggleAudioSystem() {
+            if (isAudioEnabled) {
+                stopAmbientMusicBox();
+            } else {
+                enableAudioAndMusic();
+            }
+        }
+
+        function updateAudioToggleUI() {
+            document.getElementById('audioIcon').textContent = isAudioEnabled ? '🎶' : '🔇';
+            document.getElementById('audioLabel').textContent = isAudioEnabled ? 'เพลงกล่องดนตรีปีใหม่: เปิด' : 'เพลงกล่องดนตรีปีใหม่: ปิด';
+        }
+
+        function scheduleMusicBoxStep() {
+            if (!isAudioEnabled || !audioCtx) return;
+
+            const activeSong = newYearAuldLangSyne;
+            const [freq, beats] = activeSong[melodyStep % activeSong.length];
+            const durSec = (beats * 490) / 1000;
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const harmonic = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            harmonic.type = 'triangle';
+            harmonic.frequency.setValueAtTime(freq * 2, now);
+
+            const harmGain = audioCtx.createGain();
+            harmGain.gain.setValueAtTime(0.015, now);
+            harmGain.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.075, now + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0005, now + durSec * 1.45);
+
+            osc.connect(gain);
+            harmonic.connect(harmGain);
+            harmGain.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            harmonic.start(now);
+            osc.stop(now + durSec * 1.5);
+            harmonic.stop(now + durSec * 1.5);
+
+            melodyStep++;
+            const pauseMs = (melodyStep % activeSong.length === 0) ? 1400 : 0;
+            musicLoopTimer = setTimeout(scheduleMusicBoxStep, durSec * 1000 + pauseMs);
+        }
+
+        // Tactile Tape Peel Sound
+        function playTapePeelSound() {
+            try {
+                ensureAudioContext();
+                const bufferSize = audioCtx.sampleRate * 0.45;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI);
+                }
+
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(1400, audioCtx.currentTime);
+                filter.frequency.linearRampToValueAtTime(2600, audioCtx.currentTime + 0.42);
+                filter.Q.value = 2.5;
+
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                noise.start();
+            } catch (e) {}
+        }
+
+        // Sparkle Chime when Box Flaps Open
+        function playBoxOpenChime() {
+            if (!isAudioEnabled) return;
+            try {
+                [NOTES.C5, NOTES.E5, NOTES.G5, NOTES.C5 * 2].forEach((f, idx) => {
+                    const t = audioCtx.currentTime + idx * 0.08;
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(f, t);
+                    g.gain.setValueAtTime(0.001, t);
+                    g.gain.linearRampToValueAtTime(0.09, t + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.0005, t + 0.75);
+                    osc.connect(g);
+                    g.connect(audioCtx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.8);
+                });
+            } catch (e) {}
+        }
+
+        // Polaroid Shutter Click + Film Motor Whir
+        function playCameraShutterSound() {
+            try {
+                ensureAudioContext();
+                const now = audioCtx.currentTime;
+
+                const clickOsc = audioCtx.createOscillator();
+                const clickGain = audioCtx.createGain();
+                clickOsc.type = 'square';
+                clickOsc.frequency.setValueAtTime(750, now);
+                clickOsc.frequency.exponentialRampToValueAtTime(120, now + 0.045);
+                clickGain.gain.setValueAtTime(0.16, now);
+                clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                clickOsc.connect(clickGain);
+                clickGain.connect(audioCtx.destination);
+                clickOsc.start(now);
+                clickOsc.stop(now + 0.055);
+
+                const motorOsc = audioCtx.createOscillator();
+                const motorGain = audioCtx.createGain();
+                motorOsc.type = 'sawtooth';
+                motorOsc.frequency.setValueAtTime(190, now + 0.07);
+                motorOsc.frequency.linearRampToValueAtTime(240, now + 0.42);
+                motorGain.gain.setValueAtTime(0.001, now + 0.07);
+                motorGain.gain.linearRampToValueAtTime(0.05, now + 0.12);
+                motorGain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
+                motorOsc.connect(motorGain);
+                motorGain.connect(audioCtx.destination);
+                motorOsc.start(now + 0.07);
+                motorOsc.stop(now + 0.48);
+            } catch (e) {}
+        }
+
+        // Soft Paper Rustle when Opening Bouquet Card or Letter
+        function playPaperRustleSound() {
+            if (!isAudioEnabled) return;
+            try {
+                const len = audioCtx.sampleRate * 0.22;
+                const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+                const d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+
+                const src = audioCtx.createBufferSource();
+                src.buffer = buf;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'highpass';
+                filter.frequency.value = 1800;
+
+                const g = audioCtx.createGain();
+                g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+
+                src.connect(filter);
+                filter.connect(g);
+                g.connect(audioCtx.destination);
+                src.start();
+            } catch (e) {}
+        }
+    </script>
+</body>
+</html>
